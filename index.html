@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>アプリ・Web・SNS事業「広告ROAS・LTV採算＆売却査定」即断シミュレータ Pro | App & SaaS Unit Economics & Exit Valuation Calculator Pro</title>
+  <meta name="description" content="アプリ開発収益シミュレーション、広告ROAS損益分岐点計算、LTV CAC比率計算、サイト売買・SNSアカウント売却査定相場をオフラインで即座に試算できる無料Webツール。">
+  <!-- Google AdSense Verification & Auto Ads Script Slot (ca-pub-8713063737815422) -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script> -->
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-sub: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --primary-light: #e0f2fe;
+      --accent: #0284c7;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --green-border: #86efac;
+      --yellow-bg: #fef9c3;
+      --yellow-text: #854d0e;
+      --yellow-border: #fde047;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --red-border: #fca5a5;
+      --locked-bg: #e2e8f0;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      max-width: 100%;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+
+    /* AdSense Slot (Hidden before approval / empty) */
+    .ad-slot {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      margin: 12px auto;
+      text-align: center;
+      overflow: hidden;
+    }
+    .ad-slot.active {
+      display: block;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c81 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-area {
+      flex: 1 1 320px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-size: clamp(16px, 2.4vw, 21px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* iPhone Safari Auto-Zoom Prevention (>= 16px) */
+    input, select, textarea {
+      font-size: 16px !important;
+      font-family: inherit;
+    }
+
+    .lang-select {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-header {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-header.is-locked {
+      background: #dc2626;
+      border-color: #fca5a5;
+      color: #ffffff;
+    }
+
+    .lock-banner {
+      display: none;
+      background: #fef2f2;
+      color: #991b1b;
+      border-bottom: 2px solid #f87171;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    body.locked-mode .lock-banner {
+      display: block;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* Preset Bar */
+    .preset-bar {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .preset-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .preset-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-preset-model {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-preset-model:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .btn-preset-model.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 920px) {
+      .workspace-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--surface-sub);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .btn-reset {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .input-with-unit {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 700;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    body.locked-mode .form-input,
+    body.locked-mode .quick-btn,
+    body.locked-mode .btn-preset-model,
+    body.locked-mode .btn-reset,
+    body.locked-mode .btn-mini-apply {
+      background-color: var(--locked-bg) !important;
+      color: #64748b !important;
+      border-color: #cbd5e1 !important;
+      cursor: not-allowed;
+    }
+
+    .lock-overlay-trigger {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      cursor: not-allowed;
+    }
+
+    body.locked-mode .lock-overlay-trigger {
+      display: block;
+    }
+
+    .quick-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .quick-btn {
+      min-height: 44px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .quick-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Accordion Panels */
+    details.panel-accordion {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-sub);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    details.panel-accordion summary {
+      min-height: 48px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.panel-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.panel-accordion summary::after {
+      content: "▼";
+      font-size: 12px;
+      transition: transform 0.2s;
+    }
+
+    details.panel-accordion[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .two-col-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .two-col-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .btn-mini-apply {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Results Area */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .status-green {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .status-yellow {
+      background: var(--yellow-bg);
+      color: var(--yellow-text);
+      border: 1px solid var(--yellow-border);
+    }
+
+    .status-red {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+    }
+
+    .text-danger {
+      color: #dc2626 !important;
+    }
+
+    /* Valuation Box */
+    .valuation-card {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 2px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .basis-toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .btn-basis {
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #0284c7;
+      background: #ffffff;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .btn-basis.active {
+      background: #0369a1;
+      color: #ffffff;
+    }
+
+    .val-main-amount {
+      font-size: clamp(24px, 3vw, 30px);
+      font-weight: 900;
+      color: #0c4a6e;
+      margin: 4px 0;
+    }
+
+    .val-meta-line {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0369a1;
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Sensitivity & Action Buttons */
+    .sensitivity-box {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .sensitivity-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .sensitivity-row:last-child {
+      border-bottom: none;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-action {
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .btn-primary-action {
+      background: var(--primary);
+      color: #ffffff;
+      grid-column: 1 / -1;
+    }
+
+    .btn-secondary-action {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .disclaimer-inline {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border-left: 3px solid #94a3b8;
+      padding: 8px 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+
+    /* Saved Scenarios Comparison */
+    .comparison-section {
+      margin-top: 24px;
+    }
+
+    .scenario-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .scenario-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface-sub);
+    }
+
+    .scenario-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .scenario-name {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    .bar-group {
+      margin-top: 8px;
+    }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill-profit {
+      height: 100%;
+      background: #0284c7;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill-val {
+      height: 100%;
+      background: #0d9488;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* SEO Guide & FAQ Section (AdSense Content Quality) */
+    .guide-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .guide-section h2 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .guide-section h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 18px 0 8px;
+    }
+
+    .guide-section p {
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .faq-q {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .faq-a {
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1120px;
+      margin: 28px auto 0;
+      padding: 20px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* A4 Print Layout */
+    @media print {
+      header, .preset-bar, .ad-slot, details.panel-accordion, .action-grid, .btn-reset, .btn-basis, .guide-section, footer, .toast, .quick-btn-row {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      main {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        padding: 12px;
+        break-inside: avoid;
+      }
+      .valuation-card {
+        border: 1.5px solid #0284c7;
+        background: #f8fafc !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-area">
+      <span class="brand-badge" data-i18n="brand_badge">UNIT ECONOMICS & M&A VALUATION PRO</span>
+      <h1 data-i18n="app_title">アプリ・Web・SNS事業「広告ROAS・LTV採算＆売却査定」即断シミュレータ Pro</h1>
+    </div>
+    <div class="header-controls">
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="AUTO">🌐 AUTO</option>
+        <option value="ja">日本語 (JA)</option>
+        <option value="en">English (EN)</option>
+        <option value="zh">简体中文 (ZH)</option>
+        <option value="ko">한국어 (KO)</option>
+        <option value="es">Español (ES)</option>
+        <option value="pt">Português (PT)</option>
+        <option value="fr">Français (FR)</option>
+        <option value="de">Deutsch (DE)</option>
+      </select>
+      <button type="button" id="btnLockToggle" class="btn-header" onclick="togglePresentationLock()">
+        <span id="lockIcon">🔓</span>
+        <span data-i18n="btn_lock">閲覧ロック</span>
+      </button>
+      <button type="button" class="btn-header" onclick="shareApp()">
+        <span>🔗</span>
+        <span data-i18n="btn_share">知人にアプリを紹介</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="lock-banner" data-i18n="lock_banner">🔒 提案閲覧モード（編集ロック中）— 誤操作防止のため数値入力をロックしています</div>
+
+<!-- Top AdSense Slot (Hidden until active) -->
+<div class="ad-slot" id="adSlotTop"></div>
+
+<main>
+  <!-- Industry Sample Presets -->
+  <section class="preset-bar">
+    <div class="preset-bar-top">
+      <span class="preset-title" data-i18n="preset_section_title">⚡ 業種別ビジネスモデル・ワンタップ読込</span>
+      <span class="hint-text" data-i18n="preset_hint">数値を手動変更するとハイライトが自動解除されます</span>
+    </div>
+    <div class="preset-grid" id="industryPresets">
+      <button type="button" class="btn-preset-model" data-model="app_sub" onclick="applyIndustryPreset('app_sub')" data-i18n="model_app_sub">📱 サブスクアプリ (標準)</button>
+      <button type="button" class="btn-preset-model" data-model="saas_b2b" onclick="applyIndustryPreset('saas_b2b')" data-i18n="model_saas_b2b">💼 BtoB SaaS (高単価)</button>
+      <button type="button" class="btn-preset-model" data-model="ec_d2c" onclick="applyIndustryPreset('ec_d2c')" data-i18n="model_ec_d2c">🛍️ D2C / ECリピート通販</button>
+      <button type="button" class="btn-preset-model" data-model="media_sns" onclick="applyIndustryPreset('media_sns')" data-i18n="model_media_sns">📣 Webメディア / SNSアカウント (CPA=0・18倍)</button>
+    </div>
+  </section>
+
+  <div class="workspace-grid">
+    <!-- Left Column: Inputs -->
+    <section class="card" id="inputCard">
+      <div class="card-header">
+        <h2 class="card-title" data-i18n="input_card_title">📊 事業・広告パラメータ入力</h2>
+        <button type="button" class="btn-reset" onclick="resetToDefaults()" data-i18n="btn_reset">↺ 初期値にリセット</button>
+      </div>
+
+      <!-- Currency -->
+      <div class="form-group">
+        <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+        <div class="form-label-row">
+          <label for="currencySymbol" data-i18n="lbl_currency">通貨記号</label>
+        </div>
+        <input type="text" id="currencySymbol" class="form-input" value="¥" maxlength="5" oninput="onInputChanged()">
+        <div class="quick-btn-row" data-preset-group="currency">
+          <button type="button" class="quick-btn" data-target="currencySymbol" data-val="¥" onclick="setQuickVal('currencySymbol','¥')">[¥]</button>
+          <button type="button" class="quick-btn" data-target="currencySymbol" data-val="$" onclick="setQuickVal('currencySymbol','$')">[$]</button>
+          <button type="button" class="quick-btn" data-target="currencySymbol" data-val="€" onclick="setQuickVal('currencySymbol','€')">[€]</button>
+          <button type="button" class="quick-btn" data-target="currencySymbol" data-val="₩" onclick="setQuickVal('currencySymbol','₩')">[₩]</button>
+        </div>
+      </div>
+
+      <!-- Ad Budget Reverse Calculator Accordion -->
+      <details class="panel-accordion">
+        <summary data-i18n="acc_ad_calc">🧮 広告予算 → 獲得数 逆算ミニ電卓（開閉）</summary>
+        <div class="accordion-body">
+          <div class="two-col-inputs">
+            <div class="form-group" style="margin-bottom:0;">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label for="calcAdBudget" data-i18n="lbl_ad_budget">月間広告予算</label>
+              <input type="number" id="calcAdBudget" class="form-input" value="300000" min="0" step="1000" oninput="updateAdReverseCalc()">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label for="calcTargetCpa" data-i18n="lbl_calc_cpa">想定CPA（獲得単価）</label>
+              <input type="number" id="calcTargetCpa" class="form-input" value="1500" min="1" step="10" oninput="updateAdReverseCalc()">
+            </div>
+          </div>
+          <p class="hint-text" style="margin-top:8px;">
+            <span data-i18n="lbl_est_acquisitions">試算新規獲得数：</span>
+            <strong id="calcResultUsers">200</strong>
+          </p>
+          <button type="button" class="btn-mini-apply" onclick="applyReverseCalc()" data-i18n="btn_apply_reverse">⬇️ メインの「月間新規顧客/DL数」と「CPA」へ反映</button>
+        </div>
+      </details>
+
+      <!-- Monthly New Users / Downloads -->
+      <div class="form-group">
+        <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+        <div class="form-label-row">
+          <label for="monthlyNewUsers" data-i18n="lbl_new_users">月間新規顧客 / DL数</label>
+          <span class="hint-text" data-i18n="hint_new_users">例: 1,000人 / DL</span>
+        </div>
+        <input type="number" id="monthlyNewUsers" class="form-input" value="1000" min="0" step="10" oninput="onInputChanged()">
+      </div>
+
+      <!-- Paid Conversion Rate (CVR %) -->
+      <div class="form-group">
+        <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+        <div class="form-label-row">
+          <label for="paidCvr" data-i18n="lbl_cvr">有料転換率 CVR (%)</label>
+          <span class="hint-text" data-i18n="hint_cvr">EC・SaaS直接購入は100%</span>
+        </div>
+        <input type="number" id="paidCvr" class="form-input" value="10" min="0" max="100" step="0.1" oninput="onInputChanged()">
+        <div class="quick-btn-row" data-preset-group="cvr">
+          <button type="button" class="quick-btn" data-target="paidCvr" data-val="5" onclick="setQuickVal('paidCvr',5)">5%</button>
+          <button type="button" class="quick-btn" data-target="paidCvr" data-val="10" onclick="setQuickVal('paidCvr',10)">10%</button>
+          <button type="button" class="quick-btn" data-target="paidCvr" data-val="100" onclick="setQuickVal('paidCvr',100)">100%</button>
+        </div>
+      </div>
+
+      <!-- CPA -->
+      <div class="form-group">
+        <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+        <div class="form-label-row">
+          <label for="cpa" data-i18n="lbl_cpa">顧客獲得単価 CPA（1DL/1人あたり）</label>
+          <span class="hint-text" data-i18n="hint_cpa">0 = 完全オーガニック集客</span>
+        </div>
+        <input type="number" id="cpa" class="form-input" value="300" min="0" step="10" oninput="onInputChanged()">
+        <div class="quick-btn-row" data-preset-group="cpa">
+          <button type="button" class="quick-btn" data-target="cpa" data-val="0" onclick="setQuickVal('cpa',0)" data-i18n="btn_cpa_zero">0 (オーガニック)</button>
+          <button type="button" class="quick-btn" data-target="cpa" data-val="300" onclick="setQuickVal('cpa',300)">300</button>
+          <button type="button" class="quick-btn" data-target="cpa" data-val="1500" onclick="setQuickVal('cpa',1500)">1,500</button>
+        </div>
+      </div>
+
+      <!-- Paid ARPU -->
+      <div class="form-group">
+        <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+        <div class="form-label-row">
+          <label for="paidArpu" data-i18n="lbl_arpu">有料顧客単価 ARPU（月額 / 1回単価）</label>
+        </div>
+        <input type="number" id="paidArpu" class="form-input" value="980" min="0" step="10" oninput="onInputChanged()">
+      </div>
+
+      <!-- 3-Tier Pricing Synthesizer Accordion -->
+      <details class="panel-accordion">
+        <summary data-i18n="acc_tier_pricing">💎 3段階料金プラン（松・竹・梅）かんたん単価合成</summary>
+        <div class="accordion-body">
+          <div class="tier-row">
+            <div class="form-group" style="margin-bottom:0;">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label data-i18n="lbl_tier_low">梅プラン単価</label>
+              <input type="number" id="tier1Price" class="form-input" value="500" min="0" oninput="updateTierCalc()">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label data-i18n="lbl_tier_ratio">構成比 (%)</label>
+              <input type="number" id="tier1Share" class="form-input" value="50" min="0" max="100" oninput="updateTierCalc()">
+            </div>
+          </div>
+          <div class="tier-row">
+            <div class="form-group" style="margin-bottom:0;">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label data-i18n="lbl_tier_mid">竹プラン単価</label>
+              <input type="number" id="tier2Price" class="form-input" value="1200" min="0" oninput="updateTierCalc()">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label data-i18n="lbl_tier_ratio">構成比 (%)</label>
+              <input type="number" id="tier2Share" class="form-input" value="35" min="0" max="100" oninput="updateTierCalc()">
+            </div>
+          </div>
+          <div class="tier-row">
+            <div class="form-group" style="margin-bottom:0;">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label data-i18n="lbl_tier_high">松プラン単価</label>
+              <input type="number" id="tier3Price" class="form-input" value="2980" min="0" oninput="updateTierCalc()">
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label data-i18n="lbl_tier_ratio">構成比 (%)</label>
+              <input type="number" id="tier3Share" class="form-input" value="15" min="0" max="100" oninput="updateTierCalc()">
+            </div>
+          </div>
+          <p class="hint-text" style="margin-top:6px;">
+            <span data-i18n="lbl_weighted_arpu">加重平均ARPU：</span>
+            <strong id="tierWeightedResult">1,117</strong>
+            <span id="tierShareWarn" class="text-danger"></span>
+          </p>
+          <button type="button" class="btn-mini-apply" onclick="applyTierArpu()" data-i18n="btn_apply_tier">⬇️ メインの「有料顧客単価 ARPU」へ反映</button>
+        </div>
+      </details>
+
+      <!-- Monthly Churn Rate (%) -->
+      <div class="form-group">
+        <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+        <div class="form-label-row">
+          <label for="churnRate" data-i18n="lbl_churn">月間解約率 Churn (%)</label>
+          <span class="hint-text" data-i18n="hint_churn">0% = 単発買い切りモデル</span>
+        </div>
+        <input type="number" id="churnRate" class="form-input" value="10" min="0" max="100" step="0.5" oninput="onInputChanged()">
+        <div class="quick-btn-row" data-preset-group="churn">
+          <button type="button" class="quick-btn" data-target="churnRate" data-val="0" onclick="setQuickVal('churnRate',0)" data-i18n="btn_churn_0">0% 単発</button>
+          <button type="button" class="quick-btn" data-target="churnRate" data-val="25" onclick="setQuickVal('churnRate',25)" data-i18n="btn_churn_25">25% 年4回購入(EC)</button>
+          <button type="button" class="quick-btn" data-target="churnRate" data-val="10" onclick="setQuickVal('churnRate',10)" data-i18n="btn_churn_10">10% サブスク標準</button>
+        </div>
+      </div>
+
+      <!-- Platform Fee (%) -->
+      <div class="form-group">
+        <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+        <div class="form-label-row">
+          <label for="platformFee" data-i18n="lbl_fee">プラットフォーム / 決済手数料 (%)</label>
+        </div>
+        <input type="number" id="platformFee" class="form-input" value="15" min="0" max="100" step="0.1" oninput="onInputChanged()">
+        <div class="quick-btn-row" data-preset-group="fee">
+          <button type="button" class="quick-btn" data-target="platformFee" data-val="30" onclick="setQuickVal('platformFee',30)" data-i18n="btn_fee_30">30% ストア標準</button>
+          <button type="button" class="quick-btn" data-target="platformFee" data-val="15" onclick="setQuickVal('platformFee',15)" data-i18n="btn_fee_15">15% ストア軽減</button>
+          <button type="button" class="quick-btn" data-target="platformFee" data-val="3.6" onclick="setQuickVal('platformFee',3.6)" data-i18n="btn_fee_36">3.6% Web決済</button>
+          <button type="button" class="quick-btn" data-target="platformFee" data-val="0" onclick="setQuickVal('platformFee',0)" data-i18n="btn_fee_0">0% 自社/広告</button>
+        </div>
+      </div>
+
+      <!-- Gross Margin (%) -->
+      <div class="form-group">
+        <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+        <div class="form-label-row">
+          <label for="grossMargin" data-i18n="lbl_margin">粗利率 (%)</label>
+          <span class="hint-text" data-i18n="hint_margin">アプリ/SaaSは85〜95%目安</span>
+        </div>
+        <input type="number" id="grossMargin" class="form-input" value="90" min="0" max="100" step="1" oninput="onInputChanged()">
+      </div>
+
+      <!-- Fixed & Annual Costs -->
+      <div class="two-col-inputs">
+        <div class="form-group">
+          <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+          <label for="monthlyFixedCost" data-i18n="lbl_fixed_cost">月額固定費（サーバー等）</label>
+          <input type="number" id="monthlyFixedCost" class="form-input" value="20000" min="0" step="1000" oninput="onInputChanged()">
+        </div>
+        <div class="form-group">
+          <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+          <label for="annualOtherCost" data-i18n="lbl_annual_cost">年間その他経費（税務等）</label>
+          <input type="number" id="annualOtherCost" class="form-input" value="60000" min="0" step="5000" oninput="onInputChanged()">
+        </div>
+      </div>
+
+      <!-- Advanced Settings Accordion -->
+      <details class="panel-accordion" open>
+        <summary data-i18n="acc_advanced">⚙️ 詳細経営・ハイブリッド広告・M&A条件設定</summary>
+        <div class="accordion-body">
+          <!-- Free User Ad ARPU -->
+          <div class="form-group">
+            <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+            <div class="form-label-row">
+              <label for="freeAdArpu" data-i18n="lbl_free_ad_arpu">無料ユーザー1人あたり月間広告収益 (ARPU_Ad)</label>
+              <span class="hint-text" data-i18n="hint_free_ad">0 = 広告なし</span>
+            </div>
+            <input type="number" id="freeAdArpu" class="form-input" value="0" min="0" step="1" oninput="onInputChanged()">
+          </div>
+
+          <!-- Ad Agency Fee (%) -->
+          <div class="form-group">
+            <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+            <div class="form-label-row">
+              <label for="adAgencyFee" data-i18n="lbl_agency_fee">広告運用代行手数料率 (%)</label>
+            </div>
+            <input type="number" id="adAgencyFee" class="form-input" value="0" min="0" max="100" step="1" oninput="onInputChanged()">
+            <div class="quick-btn-row" data-preset-group="agency">
+              <button type="button" class="quick-btn" data-target="adAgencyFee" data-val="0" onclick="setQuickVal('adAgencyFee',0)" data-i18n="btn_agency_0">0% 自社運用</button>
+              <button type="button" class="quick-btn" data-target="adAgencyFee" data-val="20" onclick="setQuickVal('adAgencyFee',20)" data-i18n="btn_agency_20">20% 代理店委託</button>
+            </div>
+          </div>
+
+          <!-- Ramp-up Months & Target Operating Margin -->
+          <div class="two-col-inputs">
+            <div class="form-group">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label for="rampUpMonths" data-i18n="lbl_ramp_up">立ち上がり期間（ヶ月）</label>
+              <input type="number" id="rampUpMonths" class="form-input" value="3" min="0" max="36" step="1" oninput="onInputChanged()">
+            </div>
+            <div class="form-group">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label for="targetOpMargin" data-i18n="lbl_target_margin">目標営業利益率 (%)</label>
+              <input type="number" id="targetOpMargin" class="form-input" value="30" min="0" max="95" step="1" oninput="onInputChanged()">
+            </div>
+          </div>
+
+          <!-- Operator Hours & Hourly Rate -->
+          <div class="two-col-inputs">
+            <div class="form-group">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label for="ownerHours" data-i18n="lbl_owner_hours">運営者の月間稼働時間 (h)</label>
+              <input type="number" id="ownerHours" class="form-input" value="20" min="0" step="1" oninput="onInputChanged()">
+            </div>
+            <div class="form-group">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label for="ownerHourlyRate" data-i18n="lbl_owner_rate">想定時給単価</label>
+              <input type="number" id="ownerHourlyRate" class="form-input" value="3000" min="0" step="100" oninput="onInputChanged()">
+            </div>
+          </div>
+
+          <!-- Exit Multiple, Broker Fee, Tax Rate -->
+          <div class="two-col-inputs">
+            <div class="form-group">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label for="exitMultiple" data-i18n="lbl_multiple">売却評価倍率（月間利益の◯倍）</label>
+              <input type="number" id="exitMultiple" class="form-input" value="24" min="1" max="120" step="1" oninput="onInputChanged()">
+            </div>
+            <div class="form-group">
+              <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+              <label for="brokerFee" data-i18n="lbl_broker_fee">売却仲介手数料率 (%)</label>
+              <input type="number" id="brokerFee" class="form-input" value="5" min="0" max="50" step="0.5" oninput="onInputChanged()">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <div class="lock-overlay-trigger" onclick="notifyLocked()"></div>
+            <label for="taxRate" data-i18n="lbl_tax_rate">実効税率 (%)</label>
+            <input type="number" id="taxRate" class="form-input" value="30" min="0" max="70" step="1" oninput="onInputChanged()">
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Right Column: Real-Time Results & Valuation -->
+    <section class="card" id="resultCard">
+      <div class="card-header">
+        <h2 class="card-title" data-i18n="result_card_title">📈 採算診断 ＆ 事業売却査定レポート</h2>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="kpi_ltv">実質顧客生涯価値 (LTV)</div>
+          <div class="kpi-value" id="resLtv">¥0</div>
+          <div class="kpi-sub" id="resLtvSub">-</div>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="kpi_ltv_cac">LTV / CAC 比率</div>
+          <div class="kpi-value" id="resLtvCac">0.00x</div>
+          <span class="badge-status status-green" id="resLtvCacBadge">-</span>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="kpi_payback">広告費回収期間 (Payback)</div>
+          <div class="kpi-value" id="resPayback">0.0 ヶ月</div>
+          <div class="kpi-sub" id="resEffCpa">-</div>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="kpi_roas">損益分岐 / 目標 ROAS</div>
+          <div class="kpi-value" id="resBreakRoas">0%</div>
+          <div class="kpi-sub" id="resTargetRoas">-</div>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="kpi_monthly_op">月間 表面営業利益</div>
+          <div class="kpi-value" id="resMonthlyProfit">¥0</div>
+          <div class="kpi-sub" id="resAnnualProfit">-</div>
+        </div>
+
+        <div class="kpi-box">
+          <div class="kpi-label" data-i18n="kpi_true_net">稼働控除後 真の純利益 / 実質時給</div>
+          <div class="kpi-value" id="resTrueProfit">¥0</div>
+          <div class="kpi-sub" id="resEffectiveHourly">-</div>
+        </div>
+      </div>
+
+      <!-- Exit Valuation Card -->
+      <div class="valuation-card">
+        <div class="kpi-label" style="color:#0369a1; font-size:13px;" data-i18n="val_title">🏢 想定事業売却査定額（M&A Exit Valuation）</div>
+        <div class="basis-toggle-group">
+          <button type="button" class="btn-basis active" id="btnBasisSurface" onclick="setValuationBasis('surface')" data-i18n="basis_surface">表面営業利益ベース<br>(自力運営向け)</button>
+          <button type="button" class="btn-basis" id="btnBasisTrue" onclick="setValuationBasis('true')" data-i18n="basis_true">稼働コスト控除後の真の純利益ベース<br>(外注・投資家向け)</button>
+        </div>
+        <div class="val-main-amount" id="resValuationGross">¥0</div>
+        <div class="kpi-sub" style="color:#0c4a6e; font-weight:700;" id="resValuationNet">-</div>
+        <div class="val-meta-line" id="resBuyerPayback">-</div>
+        <div class="val-meta-line" id="resValuationRange">-</div>
+      </div>
+
+      <!-- Sensitivity Analysis -->
+      <div class="sensitivity-box">
+        <div style="font-weight:800; color:var(--primary); margin-bottom:6px;" data-i18n="sens_title">🔍 利益・査定額 感度分析（改善インパクト）</div>
+        <div class="sensitivity-row">
+          <span data-i18n="sens_cpa">CPA 10% 改善時の年間営業利益増：</span>
+          <strong id="resSensCpa">+¥0</strong>
+        </div>
+        <div class="sensitivity-row">
+          <span data-i18n="sens_churn">解約率 1% 改善時の売却査定額増：</span>
+          <strong id="resSensChurn">+¥0</strong>
+        </div>
+        <div class="sensitivity-row">
+          <span data-i18n="sens_ramp">立ち上がり期間考慮 初年度累積営業利益：</span>
+          <strong id="resFirstYearProfit">¥0</strong>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-grid">
+        <button type="button" class="btn-action btn-primary-action" onclick="saveScenario()" data-i18n="btn_save_scenario">💾 このシナリオを保存・比較リストへ追加</button>
+        <button type="button" class="btn-action btn-secondary-action" onclick="copyReport()" data-i18n="btn_copy_report">📋 収支レポートを整形コピー</button>
+        <button type="button" class="btn-action btn-secondary-action" onclick="printReport()" data-i18n="btn_print_report">🖨️ 提案書を印刷 / PDF保存</button>
+        <button type="button" class="btn-action btn-secondary-action" style="grid-column: 1 / -1;" onclick="shareApp()" data-i18n="btn_share_result">🔗 この診断ツールを知人に紹介する</button>
+      </div>
+
+      <!-- Legal Disclaimer (Result Area) -->
+      <p class="disclaimer-inline" data-i18n="disclaimer_text">
+        ※免責事項：本ツールで算出されるLTV・ROAS・回収期間・営業利益・事業売却査定額等の数値は入力値に基づく参考目安であり、正確性や将来の収益・売却価格を保証するものではありません。本ツールの利用に伴う損害やトラブルの責任はすべて利用者自身に帰属します。
+      </p>
+    </section>
+  </div>
+
+  <!-- Saved Scenarios Comparison -->
+  <section class="card comparison-section">
+    <div class="card-header">
+      <h2 class="card-title" data-i18n="comp_title">📊 保存済みシナリオ比較（月間利益・売却査定バー比較）</h2>
+      <button type="button" class="btn-reset" onclick="copyComparisonList()" data-i18n="btn_copy_comp">📋 比較一覧をコピー</button>
+    </div>
+    <p class="hint-text" id="emptyScenarioMsg" data-i18n="comp_empty">まだ保存されたシナリオがありません。「このシナリオを保存・比較リストへ追加」を押すと複数案を並べて比較できます。</p>
+    <div class="scenario-list" id="scenarioList"></div>
+  </section>
+
+  <!-- Mid AdSense Slot (Hidden until active) -->
+  <div class="ad-slot" id="adSlotMid"></div>
+
+  <!-- SEO Guide & FAQ Section (AdSense Content Quality & Keywords) -->
+  <article class="guide-section">
+    <h2 data-i18n="guide_h2">アプリ開発収益シミュレーション・広告ROAS損益分岐点・事業売却査定の基礎知識</h2>
+    <p data-i18n="guide_p1">
+      個人開発のスマートフォンアプリ、BtoB SaaS、D2C・EC事業、さらにはWebメディアやSNSアカウントの運営において、感覚ではなく数値で撤退ラインと投資拡大ラインを見極めることは極めて重要です。本ツール（App & SaaS Unit Economics & Exit Valuation Calculator Pro）は、アプリ開発収益シミュレーションから広告ROAS損益分岐点計算、LTV CAC比率計算、サイト売買やSNSアカウント売却査定相場の試算までをブラウザ上で即座に完結できる無料計算シミュレータです。
+    </p>
+
+    <h3 data-i18n="guide_h3_1">1. LTV / CAC 比率と広告ROAS損益分岐点の見方</h3>
+    <p data-i18n="guide_p2">
+      健全なサブスクリプション型アプリやSaaS事業では、顧客生涯価値（LTV）が顧客獲得単価（CAC）の3倍以上（LTV / CAC ≧ 3.0x）であることが投資拡大の目安とされます。1.0倍を下回る場合は獲得するほど赤字が拡大するため、有料転換率（CVR）の改善や解約率（Churn）の低下、あるいは広告クリエイティブ改善によるCPA削減が急務となります。
+    </p>
+
+    <h3 data-i18n="guide_h3_2">2. サイト売買・アプリ売却・SNSアカウント売却査定の仕組み</h3>
+    <p data-i18n="guide_p3">
+      スモールM&Aや事業譲渡の現場では、一般的に「月間営業利益 × 12〜36ヶ月分（マルチプル）」を基準に査定が行われます。自力運営の個人開発案件では表面営業利益ベースが参照される一方、法人や投資家への売却では運営者の稼働時間と想定時給を差し引いた「真の純利益」を基準に買収投資回収期間が評価されます。
+    </p>
+
+    <h3 data-i18n="faq_heading">よくある質問（FAQ）</h3>
+    <div class="faq-item">
+      <div class="faq-q" data-i18n="faq_q1">Q1. 広告費ゼロ（SNSやSEOのオーガニック集客）でも計算できますか？</div>
+      <div class="faq-a" data-i18n="faq_a1">はい、顧客獲得単価（CPA）を「0」に設定することで、WebメディアやSNSアカウント運営など広告費をかけないモデルの営業利益と売却査定額を正確に試算できます。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" data-i18n="faq_q2">Q2. 入力した事業データや数値は外部サーバーに送信されますか？</div>
+      <div class="faq-a" data-i18n="faq_a2">いいえ、入力されたすべての数値・シナリオデータはご利用中のブラウザ内（LocalStorage）にのみ自動保存され、外部サーバーへ送信・保存されることは一切ありません。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" data-i18n="faq_q3">Q3. 単発買い切りアプリやECリピート通販の計算にも対応していますか？</div>
+      <div class="faq-a" data-i18n="faq_a3">月間解約率（Churn）を「0%」に設定すると単発買い切りモデルとして計算され、「25%」に設定すると年4回購入（平均継続4ヶ月）のEC・D2Cモデルとして自動計算されます。</div>
+    </div>
+  </article>
+</main>
+<footer>
+  <div class="footer-links">
+    <a href="./privacy.html" data-i18n="privacy_link">プライバシーポリシー・利用規約</a>
+    <span id="contactSpan"></span>
+  </div>
+  <p data-i18n="footer_disclaimer">
+    免責事項：本ツールの試算結果は入力値に基づく参考目安であり、将来の収益・売却価格等を保証するものではありません。利用に伴う損害・トラブルはすべて利用者自身の責任となります。
+  </p>
+</footer>
+
+<div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+<script>
+  const STORAGE_KEY = "unit_econ_exit_val_pro_v2";
+  const SCENARIOS_KEY = "unit_econ_exit_val_scenarios_v2";
+  const LANG_KEY = "unit_econ_exit_val_lang_v2";
+
+  const DEFAULTS = {
+    currencySymbol: "¥",
+    monthlyNewUsers: 1000,
+    paidCvr: 10,
+    cpa: 300,
+    paidArpu: 980,
+    churnRate: 10,
+    platformFee: 15,
+    grossMargin: 90,
+    monthlyFixedCost: 20000,
+    annualOtherCost: 60000,
+    freeAdArpu: 0,
+    adAgencyFee: 0,
+    rampUpMonths: 3,
+    targetOpMargin: 30,
+    ownerHours: 20,
+    ownerHourlyRate: 3000,
+    exitMultiple: 24,
+    brokerFee: 5,
+    taxRate: 30
+  };
+
+  const INDUSTRY_PRESETS = {
+    app_sub: {
+      currencySymbol: "¥", monthlyNewUsers: 1500, paidCvr: 8, cpa: 250, paidArpu: 980,
+      churnRate: 10, platformFee: 15, grossMargin: 92, monthlyFixedCost: 15000,
+      annualOtherCost: 50000, freeAdArpu: 15, adAgencyFee: 0, rampUpMonths: 3,
+      targetOpMargin: 35, ownerHours: 20, ownerHourlyRate: 3000, exitMultiple: 24, brokerFee: 5, taxRate: 30
+    },
+    saas_b2b: {
+      currencySymbol: "¥", monthlyNewUsers: 80, paidCvr: 25, cpa: 4000, paidArpu: 9800,
+      churnRate: 3, platformFee: 3.6, grossMargin: 88, monthlyFixedCost: 80000,
+      annualOtherCost: 120000, freeAdArpu: 0, adAgencyFee: 0, rampUpMonths: 4,
+      targetOpMargin: 30, ownerHours: 40, ownerHourlyRate: 4000, exitMultiple: 36, brokerFee: 5, taxRate: 30
+    },
+    ec_d2c: {
+      currencySymbol: "¥", monthlyNewUsers: 400, paidCvr: 100, cpa: 2200, paidArpu: 4500,
+      churnRate: 25, platformFee: 3.6, grossMargin: 60, monthlyFixedCost: 100000,
+      annualOtherCost: 150000, freeAdArpu: 0, adAgencyFee: 20, rampUpMonths: 2,
+      targetOpMargin: 20, ownerHours: 50, ownerHourlyRate: 2500, exitMultiple: 18, brokerFee: 5, taxRate: 30
+    },
+    media_sns: {
+      currencySymbol: "¥", monthlyNewUsers: 5000, paidCvr: 2, cpa: 0, paidArpu: 1500,
+      churnRate: 12, platformFee: 0, grossMargin: 95, monthlyFixedCost: 5000,
+      annualOtherCost: 30000, freeAdArpu: 40, adAgencyFee: 0, rampUpMonths: 3,
+      targetOpMargin: 50, ownerHours: 15, ownerHourlyRate: 3000, exitMultiple: 18, brokerFee: 5, taxRate: 30
+    }
+  };
+
+  let isLocked = false;
+  let valuationBasis = "surface"; // "surface" or "true"
+  let currentLang = "ja";
+  let lastComputed = {};
+
+  const translations = {
+    ja: {
+      brand_badge: "UNIT ECONOMICS & M&A VALUATION PRO",
+      app_title: "アプリ・Web・SNS事業「広告ROAS・LTV採算＆売却査定」即断シミュレータ Pro",
+      btn_lock: "閲覧ロック",
+      btn_unlock: "ロック解除",
+      btn_share: "知人にアプリを紹介",
+      lock_banner: "🔒 提案閲覧モード（編集ロック中）— 誤操作防止のため数値入力をロックしています",
+      toast_locked: "現在ロック中です（右上の鍵アイコンで解除）",
+      preset_section_title: "⚡ 業種別ビジネスモデル・ワンタップ読込",
+      preset_hint: "数値を手動変更するとハイライトが自動解除されます",
+      model_app_sub: "📱 サブスクアプリ (標準)",
+      model_saas_b2b: "💼 BtoB SaaS (高単価)",
+      model_ec_d2c: "🛍️ D2C / ECリピート通販",
+      model_media_sns: "📣 Webメディア / SNSアカウント (CPA=0・18倍)",
+      input_card_title: "📊 事業・広告パラメータ入力",
+      btn_reset: "↺ 初期値にリセット",
+      confirm_reset: "すべての入力値を初期状態にリセットしますか？",
+      toast_reset: "初期値にリセットしました",
+      lbl_currency: "通貨記号",
+      acc_ad_calc: "🧮 広告予算 → 獲得数 逆算ミニ電卓（開閉）",
+      lbl_ad_budget: "月間広告予算",
+      lbl_calc_cpa: "想定CPA（獲得単価）",
+      lbl_est_acquisitions: "試算新規獲得数：",
+      btn_apply_reverse: "⬇️ メインの「月間新規顧客/DL数」と「CPA」へ反映",
+      lbl_new_users: "月間新規顧客 / DL数",
+      hint_new_users: "例: 1,000人 / DL",
+      lbl_cvr: "有料転換率 CVR (%)",
+      hint_cvr: "EC・SaaS直接購入は100%",
+      lbl_cpa: "顧客獲得単価 CPA（1DL/1人あたり）",
+      hint_cpa: "0 = 完全オーガニック集客",
+      btn_cpa_zero: "0 (オーガニック)",
+      lbl_arpu: "有料顧客単価 ARPU（月額 / 1回単価）",
+      acc_tier_pricing: "💎 3段階料金プラン（松・竹・梅）かんたん単価合成",
+      lbl_tier_low: "梅プラン単価",
+      lbl_tier_mid: "竹プラン単価",
+      lbl_tier_high: "松プラン単価",
+      lbl_tier_ratio: "構成比 (%)",
+      lbl_weighted_arpu: "加重平均ARPU：",
+      warn_ratio_100: " (※合計100%推奨)",
+      btn_apply_tier: "⬇️ メインの「有料顧客単価 ARPU」へ反映",
+      lbl_churn: "月間解約率 Churn (%)",
+      hint_churn: "0% = 単発買い切りモデル",
+      btn_churn_0: "0% 単発",
+      btn_churn_25: "25% 年4回購入(EC)",
+      btn_churn_10: "10% サブスク標準",
+      lbl_fee: "プラットフォーム / 決済手数料 (%)",
+      btn_fee_30: "30% ストア標準",
+      btn_fee_15: "15% ストア軽減",
+      btn_fee_36: "3.6% Web決済",
+      btn_fee_0: "0% 自社/広告",
+      lbl_margin: "粗利率 (%)",
+      hint_margin: "アプリ/SaaSは85〜95%目安",
+      lbl_fixed_cost: "月額固定費（サーバー等）",
+      lbl_annual_cost: "年間その他経費（税務等）",
+      acc_advanced: "⚙️ 詳細経営・ハイブリッド広告・M&A条件設定",
+      lbl_free_ad_arpu: "無料ユーザー1人あたり月間広告収益 (ARPU_Ad)",
+      hint_free_ad: "0 = 広告なし",
+      lbl_agency_fee: "広告運用代行手数料率 (%)",
+      btn_agency_0: "0% 自社運用",
+      btn_agency_20: "20% 代理店委託",
+      lbl_ramp_up: "立ち上がり期間（ヶ月）",
+      lbl_target_margin: "目標営業利益率 (%)",
+      lbl_owner_hours: "運営者の月間稼働時間 (h)",
+      lbl_owner_rate: "想定時給単価",
+      lbl_multiple: "売却評価倍率（月間利益の◯倍）",
+      lbl_broker_fee: "売却仲介手数料率 (%)",
+      lbl_tax_rate: "実効税率 (%)",
+      result_card_title: "📈 採算診断 ＆ 事業売却査定レポート",
+      kpi_ltv: "実質顧客生涯価値 (LTV)",
+      kpi_ltv_cac: "LTV / CAC 比率",
+      kpi_payback: "広告費回収期間 (Payback)",
+      kpi_roas: "損益分岐 / 目標 ROAS",
+      kpi_monthly_op: "月間 表面営業利益",
+      kpi_true_net: "稼働控除後 真の純利益 / 実質時給",
+      badge_ltv_good: "健全・投資拡大推奨 (3.0x以上)",
+      badge_ltv_warn: "要改善 (1.0〜2.9x)",
+      badge_ltv_bad: "獲得するほど赤字 (1.0x未満)",
+      badge_organic: "広告費ゼロ（高利益体質）",
+      val_title: "🏢 想定事業売却査定額（M&A Exit Valuation）",
+      basis_surface: "表面営業利益ベース\n(自力運営向け)",
+      basis_true: "稼働コスト控除後の真の純利益ベース\n(外注・投資家向け)",
+      sens_title: "🔍 利益・査定額 感度分析（改善インパクト）",
+      sens_cpa: "CPA 10% 改善時の年間営業利益増：",
+      sens_churn: "解約率 1% 改善時の売却査定額増：",
+      sens_ramp: "立ち上がり期間考慮 初年度累積営業利益：",
+      btn_save_scenario: "💾 このシナリオを保存・比較リストへ追加",
+      btn_copy_report: "📋 収支レポートを整形コピー",
+      btn_print_report: "🖨️ 提案書を印刷 / PDF保存",
+      btn_share_result: "🔗 この診断ツールを知人に紹介する",
+      disclaimer_text: "※免責事項：本ツールで算出されるLTV・ROAS・回収期間・営業利益・事業売却査定額等の数値は入力値に基づく参考目安であり、正確性や将来の収益・売却価格を保証するものではありません。本ツールの利用に伴う損害やトラブルの責任はすべて利用者自身に帰属します。",
+      comp_title: "📊 保存済みシナリオ比較（月間利益・売却査定バー比較）",
+      btn_copy_comp: "📋 比較一覧をコピー",
+      comp_empty: "まだ保存されたシナリオがありません。「このシナリオを保存・比較リストへ追加」を押すと複数案を並べて比較できます。",
+      guide_h2: "アプリ開発収益シミュレーション・広告ROAS損益分岐点・事業売却査定の基礎知識",
+      guide_p1: "個人開発のスマートフォンアプリ、BtoB SaaS、D2C・EC事業、さらにはWebメディアやSNSアカウントの運営において、感覚ではなく数値で撤退ラインと投資拡大ラインを見極めることは極めて重要です。本ツール（App & SaaS Unit Economics & Exit Valuation Calculator Pro）は、アプリ開発収益シミュレーションから広告ROAS損益分岐点計算、LTV CAC比率計算、サイト売買やSNSアカウント売却査定相場の試算までをブラウザ上で即座に完結できる無料計算シミュレータです。",
+      guide_h3_1: "1. LTV / CAC 比率と広告ROAS損益分岐点の見方",
+      guide_p2: "健全なサブスクリプション型アプリやSaaS事業では、顧客生涯価値（LTV）が顧客獲得単価（CAC）の3倍以上（LTV / CAC ≧ 3.0x）であることが投資拡大の目安とされます。1.0倍を下回る場合は獲得するほど赤字が拡大するため、有料転換率（CVR）の改善や解約率（Churn）の低下、あるいは広告クリエイティブ改善によるCPA削減が急務となります。",
+      guide_h3_2: "2. サイト売買・アプリ売却・SNSアカウント売却査定の仕組み",
+      guide_p3: "スモールM&Aや事業譲渡の現場では、一般的に「月間営業利益 × 12〜36ヶ月分（マルチプル）」を基準に査定が行われます。自力運営の個人開発案件では表面営業利益ベースが参照される一方、法人や投資家への売却では運営者の稼働時間と想定時給を差し引いた「真の純利益」を基準に買収投資回収期間が評価されます。",
+      faq_heading: "よくある質問（FAQ）",
+      faq_q1: "Q1. 広告費ゼロ（SNSやSEOのオーガニック集客）でも計算できますか？",
+      faq_a1: "はい、顧客獲得単価（CPA）を「0」に設定することで、WebメディアやSNSアカウント運営など広告費をかけないモデルの営業利益と売却査定額を正確に試算できます。",
+      faq_q2: "Q2. 入力した事業データや数値は外部サーバーに送信されますか？",
+      faq_a2: "いいえ、入力されたすべての数値・シナリオデータはご利用中のブラウザ内（LocalStorage）にのみ自動保存され、外部サーバーへ送信・保存されることは一切ありません。",
+      faq_q3: "Q3. 単発買い切りアプリやECリピート通販の計算にも対応していますか？",
+      faq_a3: "月間解約率（Churn）を「0%」に設定すると単発買い切りモデルとして計算され、「25%」に設定すると年4回購入（平均継続4ヶ月）のEC・D2Cモデルとして自動計算されます。",
+      privacy_link: "プライバシーポリシー・利用規約",
+      footer_disclaimer: "免責事項：本ツールの試算結果は入力値に基づく参考目安であり、将来の収益・売却価格等を保証するものではありません。利用に伴う損害・トラブルはすべて利用者自身の責任となります。",
+      toast_copied: "クリップボードにコピーしました",
+      toast_saved: "シナリオを保存しました",
+      share_text: "アプリ・Web・SNS事業の「広告ROAS・LTV採算＆売却査定」を即座に試算できる無料シミュレータPro！",
+      fmt_months: "ヶ月",
+      fmt_years: "年",
+      fmt_one_time: "単発買い切り",
+      fmt_avg_stay: "平均継続",
+      fmt_eff_cpa: "実質CPA",
+      fmt_target_roas: "目標ROAS",
+      fmt_annual: "年間営業利益",
+      fmt_eff_hourly: "実質時給",
+      fmt_net_proceeds: "仲介・税引後 実質手取り目安",
+      fmt_buyer_payback: "買い手目線の投資回収期間：約 {y} 年（{m} ヶ月）",
+      fmt_val_range: "季節変動バッファ査定レンジ：保守的(-20%) {low} 〜 強気(+20%) {high}",
+      fmt_scenario_default: "プラン案"
+    },
+    en: {
+      brand_badge: "UNIT ECONOMICS & M&A VALUATION PRO",
+      app_title: "App & SaaS Unit Economics & Exit Valuation Calculator Pro",
+      btn_lock: "View Lock",
+      btn_unlock: "Unlock",
+      btn_share: "Share Tool",
+      lock_banner: "🔒 Presentation View Mode (Locked) — Inputs are locked to prevent accidental edits.",
+      toast_locked: "Currently locked (tap the lock icon at top right to unlock)",
+      preset_section_title: "⚡ Industry Business Model Presets",
+      preset_hint: "Highlight automatically turns off when values are edited manually",
+      model_app_sub: "📱 Subscription App (Std)",
+      model_saas_b2b: "💼 B2B SaaS (High ARPU)",
+      model_ec_d2c: "🛍️ D2C / Repeat E-Commerce",
+      model_media_sns: "📣 Web Media / SNS Account (CPA=0, 18x)",
+      input_card_title: "📊 Business & Ad Parameters",
+      btn_reset: "↺ Reset Defaults",
+      confirm_reset: "Reset all parameters to default values?",
+      toast_reset: "Reset to default values",
+      lbl_currency: "Currency Symbol",
+      acc_ad_calc: "🧮 Ad Budget → Acquisitions Reverse Calculator",
+      lbl_ad_budget: "Monthly Ad Budget",
+      lbl_calc_cpa: "Target CPA",
+      lbl_est_acquisitions: "Estimated New Users: ",
+      btn_apply_reverse: "⬇️ Apply to Monthly New Users & CPA",
+      lbl_new_users: "Monthly New Users / Downloads",
+      hint_new_users: "e.g. 1,000 users / DLs",
+      lbl_cvr: "Paid Conversion Rate CVR (%)",
+      hint_cvr: "100% for direct EC/SaaS checkout",
+      lbl_cpa: "Cost Per Acquisition CPA (per user/DL)",
+      hint_cpa: "0 = 100% Organic Traffic",
+      btn_cpa_zero: "0 (Organic)",
+      lbl_arpu: "Paid Customer ARPU (Monthly / One-time)",
+      acc_tier_pricing: "💎 3-Tier Pricing Synthesizer (Weighted ARPU)",
+      lbl_tier_low: "Basic Tier Price",
+      lbl_tier_mid: "Pro Tier Price",
+      lbl_tier_high: "Enterprise Tier Price",
+      lbl_tier_ratio: "Mix (%)",
+      lbl_weighted_arpu: "Weighted Average ARPU: ",
+      warn_ratio_100: " (*100% total recommended)",
+      btn_apply_tier: "⬇️ Apply to Paid Customer ARPU",
+      lbl_churn: "Monthly Churn Rate (%)",
+      hint_churn: "0% = One-time Purchase Model",
+      btn_churn_0: "0% One-time",
+      btn_churn_25: "25% 4x/yr (EC)",
+      btn_churn_10: "10% Sub Std",
+      lbl_fee: "Platform / Payment Fee (%)",
+      btn_fee_30: "30% Store Std",
+      btn_fee_15: "15% Small Biz",
+      btn_fee_36: "3.6% Web Stripe",
+      btn_fee_0: "0% Direct/Ads",
+      lbl_margin: "Gross Margin (%)",
+      hint_margin: "85–95% typical for Apps/SaaS",
+      lbl_fixed_cost: "Monthly Fixed Cost (Servers, etc.)",
+      lbl_annual_cost: "Annual Other Expenses (Tax/Admin)",
+      acc_advanced: "⚙️ Advanced Ops, Hybrid Ad Revenue & M&A Settings",
+      lbl_free_ad_arpu: "Monthly Ad Revenue per Free User (ARPU_Ad)",
+      hint_free_ad: "0 = No Ads",
+      lbl_agency_fee: "Ad Agency Management Fee (%)",
+      btn_agency_0: "0% In-house",
+      btn_agency_20: "20% Agency",
+      lbl_ramp_up: "Ramp-up Period (Months)",
+      lbl_target_margin: "Target Operating Margin (%)",
+      lbl_owner_hours: "Operator Monthly Hours (h)",
+      lbl_owner_rate: "Assumed Hourly Rate",
+      lbl_multiple: "Exit Valuation Multiple (x Monthly Profit)",
+      lbl_broker_fee: "M&A Broker Fee (%)",
+      lbl_tax_rate: "Effective Tax Rate (%)",
+      result_card_title: "📈 Unit Economics & Exit Valuation Report",
+      kpi_ltv: "Net Customer Lifetime Value (LTV)",
+      kpi_ltv_cac: "LTV / CAC Ratio",
+      kpi_payback: "CAC Payback Period",
+      kpi_roas: "Break-even / Target ROAS",
+      kpi_monthly_op: "Monthly Operating Profit",
+      kpi_true_net: "True Net Profit (After Labor) / Hourly",
+      badge_ltv_good: "Healthy · Scale Ads (≥ 3.0x)",
+      badge_ltv_warn: "Needs Optimization (1.0–2.9x)",
+      badge_ltv_bad: "Unprofitable Acquisition (< 1.0x)",
+      badge_organic: "Zero Ad Spend (High Margin)",
+      val_title: "🏢 Estimated M&A Exit Valuation",
+      basis_surface: "Operating Profit Basis\n(Owner-Operated)",
+      basis_true: "True Net Profit Basis\n(Investor / Outsourced)",
+      sens_title: "🔍 Profit & Valuation Sensitivity Analysis",
+      sens_cpa: "Annual Profit Gain if CPA improves 10%:",
+      sens_churn: "Valuation Gain if Churn drops 1%:",
+      sens_ramp: "Year-1 Cumulative Profit (with Ramp-up):",
+      btn_save_scenario: "💾 Save Scenario to Comparison List",
+      btn_copy_report: "📋 Copy Formatted Report",
+      btn_print_report: "🖨️ Print / Save PDF Proposal",
+      btn_share_result: "🔗 Share This Calculator with Colleagues",
+      disclaimer_text: "*Disclaimer: All LTV, ROAS, payback period, operating profit, and exit valuation figures calculated by this tool are estimates for reference only and do not guarantee future performance or actual sale prices. Users assume full responsibility for any decisions or outcomes.",
+      comp_title: "📊 Saved Scenarios Comparison (Profit & Valuation Bars)",
+      btn_copy_comp: "📋 Copy Comparison List",
+      comp_empty: "No saved scenarios yet. Click 'Save Scenario to Comparison List' to compare multiple business plans side by side.",
+      guide_h2: "App Valuation Calculator, SaaS Exit Multiple & ROAS Break-Even Guide",
+      guide_p1: "Whether you are building an indie mobile app, scaling a B2B SaaS, managing a D2C e-commerce brand, or monetizing a web media or social media account, data-driven unit economics are essential. This App & SaaS Unit Economics & Exit Valuation Calculator Pro functions as an all-in-one roas break even calculator, ltv cac ratio calculator, and website flip valuation calculator directly in your browser with zero server dependency.",
+      guide_h3_1: "1. Interpreting LTV / CAC Ratio and Break-Even ROAS",
+      guide_p2: "In healthy subscription apps and SaaS businesses, an LTV / CAC ratio of 3.0x or higher signals strong unit economics ready for paid acquisition scaling. If the ratio falls below 1.0x, every new user acquired loses money, requiring immediate improvements in paid conversion rate (CVR), churn reduction, or creative optimization to lower CPA.",
+      guide_h3_2: "2. How App, SaaS, and Website Flip Valuations Work",
+      guide_p3: "In micro-M&A and digital asset marketplaces, businesses are typically valued at 12x to 36x monthly net profit. While solo operators often evaluate deals on headline operating profit, institutional buyers and investors deduct operator hours at a fair hourly wage to calculate true net profit and buyer payback period.",
+      faq_heading: "Frequently Asked Questions (FAQ)",
+      faq_q1: "Q1. Can I calculate profits for zero-ad-spend (organic SEO / SNS) businesses?",
+      faq_a1: "Yes. Simply set CPA to 0 to accurately model organic web media, newsletter, or social media accounts and estimate their M&A exit valuation.",
+      faq_q2: "Q2. Is my financial or business data sent to any external server?",
+      faq_a2: "No. All parameters and saved scenarios remain strictly inside your browser's LocalStorage and are never transmitted to any external server.",
+      faq_q3: "Q3. Does it support one-time purchase apps and repeat e-commerce stores?",
+      faq_a3: "Yes. Setting monthly churn to 0% models a one-time purchase product, while 25% models a repeat e-commerce store averaging 4 orders per year.",
+      privacy_link: "Privacy Policy & Terms",
+      footer_disclaimer: "Disclaimer: Estimates generated by this tool are for informational purposes only and do not guarantee future earnings or M&A sale prices. Use at your own risk.",
+      toast_copied: "Copied to clipboard",
+      toast_saved: "Scenario saved",
+      share_text: "Check out this free App & SaaS Unit Economics & Exit Valuation Calculator Pro!",
+      fmt_months: "mos",
+      fmt_years: "yrs",
+      fmt_one_time: "One-time purchase",
+      fmt_avg_stay: "Avg lifespan",
+      fmt_eff_cpa: "Effective CPA",
+      fmt_target_roas: "Target ROAS",
+      fmt_annual: "Annual Profit",
+      fmt_eff_hourly: "Effective Hourly",
+      fmt_net_proceeds: "Est. Net After Broker & Tax",
+      fmt_buyer_payback: "Buyer Payback Period: ~{y} yrs ({m} mos)",
+      fmt_val_range: "Seasonal Buffer Valuation Range: Conservative (-20%) {low} – Bullish (+20%) {high}",
+      fmt_scenario_default: "Scenario"
+    },
+    zh: {
+      brand_badge: "UNIT ECONOMICS & M&A VALUATION PRO",
+      app_title: "App・Web・SNS业务「广告ROAS・LTV盈利与出售估值」速算模拟器 Pro",
+      btn_lock: "浏览锁定",
+      btn_unlock: "解除锁定",
+      btn_share: "分享工具",
+      lock_banner: "🔒 提案浏览模式（已锁定）— 已锁定输入栏以防止误操作",
+      toast_locked: "当前已锁定（点击右上角锁图标解除）",
+      preset_section_title: "⚡ 行业商业模式一键载入",
+      preset_hint: "手动修改数值后，预设高亮将自动取消",
+      model_app_sub: "📱 订阅制App (标准)",
+      model_saas_b2b: "💼 B2B SaaS (高客单价)",
+      model_ec_d2c: "🛍️ D2C / 复购电商",
+      model_media_sns: "📣 自媒体 / 社交账号 (CPA=0・18倍)",
+      input_card_title: "📊 业务与广告参数输入",
+      btn_reset: "↺ 重置默认值",
+      confirm_reset: "确定要将所有参数重置为默认值吗？",
+      toast_reset: "已重置为默认值",
+      lbl_currency: "货币符号",
+      acc_ad_calc: "🧮 广告预算 → 获客数 逆向计算器",
+      lbl_ad_budget: "月度广告预算",
+      lbl_calc_cpa: "预估CPA（单客成本）",
+      lbl_est_acquisitions: "预估新增用户数：",
+      btn_apply_reverse: "⬇️ 应用至「月新增用户数」和「CPA」",
+      lbl_new_users: "月新增用户 / 下载量",
+      hint_new_users: "例: 1,000 人 / 下载",
+      lbl_cvr: "付费转化率 CVR (%)",
+      hint_cvr: "电商/SaaS直接购买填 100%",
+      lbl_cpa: "单客获取成本 CPA（每下载/每人）",
+      hint_cpa: "0 = 纯自然流量获客",
+      btn_cpa_zero: "0 (自然流量)",
+      lbl_arpu: "付费用户客单价 ARPU（月费 / 单次）",
+      acc_tier_pricing: "💎 三档定价方案（高・中・低）加权客单价合成",
+      lbl_tier_low: "基础版单价",
+      lbl_tier_mid: "专业版单价",
+      lbl_tier_high: "旗舰版单价",
+      lbl_tier_ratio: "占比 (%)",
+      lbl_weighted_arpu: "加权平均ARPU：",
+      warn_ratio_100: " (※建议总和为100%)",
+      btn_apply_tier: "⬇️ 应用至「付费用户客单价 ARPU」",
+      lbl_churn: "月流失率 Churn (%)",
+      hint_churn: "0% = 一次性买断模式",
+      btn_churn_0: "0% 买断",
+      btn_churn_25: "25% 年购4次(电商)",
+      btn_churn_10: "10% 订阅标准",
+      lbl_fee: "平台 / 支付手续费 (%)",
+      btn_fee_30: "30% 商店标准",
+      btn_fee_15: "15% 商店优惠",
+      btn_fee_36: "3.6% 网页支付",
+      btn_fee_0: "0% 自营/广告",
+      lbl_margin: "毛利率 (%)",
+      hint_margin: "App/SaaS通常为 85〜95%",
+      lbl_fixed_cost: "月固定成本（服务器等）",
+      lbl_annual_cost: "年度其他杂费（税务等）",
+      acc_advanced: "⚙️ 高级运营、混合广告变现与并购估值设置",
+      lbl_free_ad_arpu: "免费用户人均月广告收入 (ARPU_Ad)",
+      hint_free_ad: "0 = 无广告",
+      lbl_agency_fee: "广告代运营服务费率 (%)",
+      btn_agency_0: "0% 自投",
+      btn_agency_20: "20% 代理代投",
+      lbl_ramp_up: "爬坡期（月）",
+      lbl_target_margin: "目标营业利润率 (%)",
+      lbl_owner_hours: "运营者月投入工时 (h)",
+      lbl_owner_rate: "预估时薪单价",
+      lbl_multiple: "出售估值倍数（月利润的◯倍）",
+      lbl_broker_fee: "并购中介佣金率 (%)",
+      lbl_tax_rate: "有效税率 (%)",
+      result_card_title: "📈 盈利诊断与项目出售估值报告",
+      kpi_ltv: "净客户终身价值 (LTV)",
+      kpi_ltv_cac: "LTV / CAC 比率",
+      kpi_payback: "广告回本周期 (Payback)",
+      kpi_roas: "盈亏平衡 / 目标 ROAS",
+      kpi_monthly_op: "月度表面营业利润",
+      kpi_true_net: "扣除人工后净利润 / 实际时薪",
+      badge_ltv_good: "健康·建议扩大投放 (≥ 3.0x)",
+      badge_ltv_warn: "需优化 (1.0〜2.9x)",
+      badge_ltv_bad: "获客即亏损 (< 1.0x)",
+      badge_organic: "零广告费（高利润结构）",
+      val_title: "🏢 预估项目出售估值（M&A Exit Valuation）",
+      basis_surface: "表面营业利润基准\n(适合个人自营)",
+      basis_true: "扣除人工后净利润基准\n(适合外包与投资机构)",
+      sens_title: "🔍 利润与估值敏感度分析（优化提升空间）",
+      sens_cpa: "CPA 降低 10% 时年营业利润增加：",
+      sens_churn: "月流失率降低 1% 时出售估值增加：",
+      sens_ramp: "计入爬坡期的首年累计营业利润：",
+      btn_save_scenario: "💾 保存此方案至对比列表",
+      btn_copy_report: "📋 复制格式化收支报告",
+      btn_print_report: "🖨️ 打印提案 / 保存PDF",
+      btn_share_result: "🔗 向好友推荐此评估工具",
+      disclaimer_text: "※免责声明：本工具计算的LTV、ROAS、回本周期、营业利润及出售估值等数据仅供参考，不构成对未来收益或实际交易价格的保证。使用本工具产生的一切风险与责任均由用户自行承担。",
+      comp_title: "📊 已保存方案对比（月利润与出售估值条形图）",
+      btn_copy_comp: "📋 复制对比列表",
+      comp_empty: "暂无保存的方案。点击「保存此方案至对比列表」即可并排对比多个商业计划。",
+      guide_h2: "App盈利模拟、广告ROAS盈亏平衡点与数字资产出售估值指南",
+      guide_p1: "无论是独立开发移动应用、运营B2B SaaS、D2C电商，还是自媒体与社交账号变现，用精准数据判断止损线与扩量线都至关重要。本工具支持App开发收益模拟、广告ROAS盈亏平衡点计算、LTV/CAC比率测算以及网站与账号出售估值，纯本地运行无需联网。",
+      guide_h3_1: "1. 如何解读 LTV / CAC 比率与广告 ROAS 盈亏平衡点",
+      guide_p2: "健康的订阅制App或SaaS项目，其LTV/CAC比率应达到3.0倍以上，此时扩大广告投放具备充足安全边际。若低于1.0倍，意味着每获取一名新用户都在亏损，需优先提升付费转化率（CVR）或降低流失率。",
+      guide_h3_2: "2. 网站买卖、App转让与社交账号的估值逻辑",
+      guide_p3: "在数字资产并购市场中，通常以「月净利润 × 12〜36倍」作为估值基准。个人自营项目多参考表面营业利润，而机构买家则会扣除运营者工时成本后的净利润来评估投资回收期。",
+      faq_heading: "常见问题解答（FAQ）",
+      faq_q1: "Q1. 零广告费（纯靠SEO或社交自然流量）的项目可以计算吗？",
+      faq_a1: "可以。只需将单客获取成本（CPA）设为 0，即可精准测算自媒体、内容站或社交账号的净利润与出售估值。",
+      faq_q2: "Q2. 我输入的商业数据会上传到外部服务器吗？",
+      faq_a2: "不会。所有输入参数与对比方案均仅保存在您当前浏览器的 LocalStorage 中，绝不上传至任何外部服务器。",
+      faq_q3: "Q3. 是否支持一次性买断制App或复购型电商？",
+      faq_a3: "支持。将月流失率设为 0% 即按一次性买断制计算；设为 25% 则按年均购买4次（平均留存4个月）的复购电商模型计算。",
+      privacy_link: "隐私政策与使用条款",
+      footer_disclaimer: "免责声明：本工具试算结果仅供参考，不保证未来实际收益或出售价格。使用本工具产生的任何后果由用户自行承担。",
+      toast_copied: "已复制到剪贴板",
+      toast_saved: "方案已保存",
+      share_text: "推荐一款免费的App・Web・SNS「广告ROAS・LTV盈利与出售估值」速算模拟器Pro！",
+      fmt_months: "个月",
+      fmt_years: "年",
+      fmt_one_time: "一次性买断",
+      fmt_avg_stay: "平均留存",
+      fmt_eff_cpa: "实际CPA",
+      fmt_target_roas: "目标ROAS",
+      fmt_annual: "年营业利润",
+      fmt_eff_hourly: "实际时薪",
+      fmt_net_proceeds: "扣除佣金与税费后预估净到手",
+      fmt_buyer_payback: "买家视角投资回收期：约 {y} 年（{m} 个月）",
+      fmt_val_range: "季节波动缓冲估值区间：保守(-20%) {low} 〜 乐观(+20%) {high}",
+      fmt_scenario_default: "方案"
+    },
+    ko: {
+      brand_badge: "UNIT ECONOMICS & M&A VALUATION PRO",
+      app_title: "앱·웹·SNS 사업 '광고 ROAS·LTV 채산성 & 매각 가치평가' 시뮬레이터 Pro",
+      btn_lock: "보기 잠금",
+      btn_unlock: "잠금 해제",
+      btn_share: "앱 공유하기",
+      lock_banner: "🔒 제안 열람 모드 (편집 잠금 중) — 오작동 방지를 위해 입력이 잠겨 있습니다.",
+      toast_locked: "현재 잠금 상태입니다 (우측 상단 자물쇠 아이콘으로 해제)",
+      preset_section_title: "⚡ 업종별 비즈니스 모델 원탭 불러오기",
+      preset_hint: "수치를 직접 수정하면 프리셋 강조 표시가 자동 해제됩니다",
+      model_app_sub: "📱 구독형 앱 (표준)",
+      model_saas_b2b: "💼 BtoB SaaS (고단가)",
+      model_ec_d2c: "🛍️ D2C / 반복구매 커머스",
+      model_media_sns: "📣 웹미디어 / SNS 계정 (CPA=0·18배)",
+      input_card_title: "📊 사업·광고 파라미터 입력",
+      btn_reset: "↺ 초기값 리셋",
+      confirm_reset: "모든 입력값을 초기 상태로 되돌리시겠습니까？",
+      toast_reset: "초기값으로 리셋되었습니다",
+      lbl_currency: "통화 기호",
+      acc_ad_calc: "🧮 광고 예산 → 신규 유입수 역산 미니 계산기",
+      lbl_ad_budget: "월간 광고 예산",
+      lbl_calc_cpa: "예상 CPA (고객획득단가)",
+      lbl_est_acquisitions: "예상 신규 유입수: ",
+      btn_apply_reverse: "⬇️ 메인 '월간 신규 고객/DL수' 및 'CPA'에 반영",
+      lbl_new_users: "월간 신규 고객 / 다운로드 수",
+      hint_new_users: "예: 1,000명 / DL",
+      lbl_cvr: "유료 전환율 CVR (%)",
+      hint_cvr: "커머스·SaaS 직접 결제는 100%",
+      lbl_cpa: "고객획득단가 CPA (1DL/1인당)",
+      hint_cpa: "0 = 100% 오가닉 유입",
+      btn_cpa_zero: "0 (오가닉)",
+      lbl_arpu: "유료 고객 객단가 ARPU (월정액 / 1회)",
+      acc_tier_pricing: "💎 3단계 요금제 (베이직·프로·엔터프라이즈) 단가 합성",
+      lbl_tier_low: "베이직 단가",
+      lbl_tier_mid: "프로 단가",
+      lbl_tier_high: "엔터프라이즈 단가",
+      lbl_tier_ratio: "구성비 (%)",
+      lbl_weighted_arpu: "가중 평균 ARPU: ",
+      warn_ratio_100: " (※합계 100% 권장)",
+      btn_apply_tier: "⬇️ 메인 '유료 고객 객단가 ARPU'에 반영",
+      lbl_churn: "월간 이탈률 Churn (%)",
+      hint_churn: "0% = 단발성 영구소장 모델",
+      btn_churn_0: "0% 단발성",
+      btn_churn_25: "25% 연4회 구매(EC)",
+      btn_churn_10: "10% 구독 표준",
+      lbl_fee: "플랫폼 / 결제 수수료 (%)",
+      btn_fee_30: "30% 스토어 표준",
+      btn_fee_15: "15% 스토어 감면",
+      btn_fee_36: "3.6% 웹 결제",
+      btn_fee_0: "0% 자체/광고",
+      lbl_margin: "매출총이익률 (%)",
+      hint_margin: "앱/SaaS는 85~95% 수준",
+      lbl_fixed_cost: "월간 고정비 (서버비 등)",
+      lbl_annual_cost: "연간 기타 경비 (세무 등)",
+      acc_advanced: "⚙️ 상세 운영·하이브리드 광고수익·M&A 조건 설정",
+      lbl_free_ad_arpu: "무료 유저 1인당 월간 광고수익 (ARPU_Ad)",
+      hint_free_ad: "0 = 광고 없음",
+      lbl_agency_fee: "광고 대행 수수료율 (%)",
+      btn_agency_0: "0% 직접 운영",
+      btn_agency_20: "20% 대행사 위탁",
+      lbl_ramp_up: "초기 램프업 기간 (개월)",
+      lbl_target_margin: "목표 영업이익률 (%)",
+      lbl_owner_hours: "운영자 월간 투입 시간 (h)",
+      lbl_owner_rate: "예상 시급 단가",
+      lbl_multiple: "매각 평가 배수 (월 이익의 ◯배)",
+      lbl_broker_fee: "매각 중개 수수료율 (%)",
+      lbl_tax_rate: "실효 세율 (%)",
+      result_card_title: "📈 채산성 진단 & 사업 매각 가치평가 리포트",
+      kpi_ltv: "실질 고객생애가치 (LTV)",
+      kpi_ltv_cac: "LTV / CAC 비율",
+      kpi_payback: "광고비 회수 기간 (Payback)",
+      kpi_roas: "손익분기 / 목표 ROAS",
+      kpi_monthly_op: "월간 표면 영업이익",
+      kpi_true_net: "인건비 공제 후 순이익 / 실질 시급",
+      badge_ltv_good: "건전·투자 확대 권장 (3.0x 이상)",
+      badge_ltv_warn: "개선 필요 (1.0~2.9x)",
+      badge_ltv_bad: "유입될수록 적자 (1.0x 미만)",
+      badge_organic: "광고비 제로 (고수익 구조)",
+      val_title: "🏢 예상 사업 매각 가치평가 (M&A Exit Valuation)",
+      basis_surface: "표면 영업이익 기준\n(1인 직접 운영용)",
+      basis_true: "인건비 공제 후 순이익 기준\n(외주·투자자 검토용)",
+      sens_title: "🔍 이익·매각가 민감도 분석 (개선 임팩트)",
+      sens_cpa: "CPA 10% 개선 시 연간 영업이익 증가:",
+      sens_churn: "이탈률 1% 개선 시 매각 가치 증가:",
+      sens_ramp: "램프업 기간 반영 첫해 누적 영업이익:",
+      btn_save_scenario: "💾 현재 시나리오 저장·비교 목록 추가",
+      btn_copy_report: "📋 수지 리포트 텍스트 복사",
+      btn_print_report: "🖨️ 제안서 인쇄 / PDF 저장",
+      btn_share_result: "🔗 이 시뮬레이터를 지인에게 공유하기",
+      disclaimer_text: "※면책조항: 본 툴에서 산출되는 LTV·ROAS·회수기간·영업이익·사업 매각 가치평가 등의 수치는 입력값에 기반한 참고용 추정치이며, 실제 수익이나 매각 가격을 보장하지 않습니다. 이용에 따른 모든 책임은 사용자 본인에게 있습니다.",
+      comp_title: "📊 저장된 시나리오 비교 (월 이익·매각가 막대 비교)",
+      btn_copy_comp: "📋 비교 목록 복사",
+      comp_empty: "아직 저장된 시나리오가 없습니다. '현재 시나리오 저장·비교 목록 추가'를 눌러 여러 안을 비교해 보세요.",
+      guide_h2: "앱 개발 수익 시뮬레이션·광고 ROAS 손익분기점·사업 매각 가치평가 가이드",
+      guide_p1: "1인 개발 모바일 앱, BtoB SaaS, D2C 커머스, 웹미디어 및 SNS 계정 운영에서 감이 아닌 수치로 철수 기준과 투자 확대 기준을 판단하는 것은 매우 중요합니다. 본 시뮬레이터는 브라우저에서 즉시 LTV/CAC 비율, 광고 ROAS 손익분기점, 사이트·계정 매각 시세를 계산합니다.",
+      guide_h3_1: "1. LTV / CAC 비율과 광고 ROAS 손익분기점 해석법",
+      guide_p2: "건전한 구독형 앱이나 SaaS 사업은 LTV가 CAC의 3배 이상(LTV / CAC ≥ 3.0x)일 때 광고 확장을 권장합니다. 1.0배 미만이면 신규 고객을 유치할수록 적자가 커지므로 전환율(CVR) 개선이나 이탈률 방어가 시급합니다.",
+      guide_h3_2: "2. 사이트 매매·앱 매각·SNS 계정 가치평가 원리",
+      guide_p3: "스몰 M&A 시장에서는 통상 '월간 순이익 × 12~36개월(멀티플)'을 기준으로 매각가를 산정합니다. 개인 운영 매물은 표면 영업이익을, 법인·투자자 매수 시에는 운영자 인건비를 차감한 실질 순이익을 기준으로 투자 회수 기간을 평가합니다.",
+      faq_heading: "자주 묻는 질문 (FAQ)",
+      faq_q1: "Q1. 광고비 제로(SNS·SEO 오가닉 유입) 사업도 계산할 수 있나요?",
+      faq_a1: "네, 고객획득단가(CPA)를 '0'으로 설정하면 웹미디어와 SNS 계정 등 광고비 없는 모델의 영업이익과 매각 가치를 정확히 산출할 수 있습니다.",
+      faq_q2: "Q2. 입력한 사업 데이터는 외부 서버로 전송되나요?",
+      faq_a2: "아니요, 모든 입력값과 저장된 시나리오는 사용자 브라우저 내부(LocalStorage)에만 저장되며 외부 서버로 절대 전송되지 않습니다.",
+      faq_q3: "Q3. 단발성 유료 앱이나 반복구매 쇼핑몰도 계산 가능한가요?",
+      faq_a3: "월간 이탈률(Churn)을 '0%'로 설정하면 단발성 구매 모델로, '25%'로 설정하면 연 4회 구매(평균 유지 4개월) 커머스 모델로 자동 계산됩니다.",
+      privacy_link: "개인정보처리방침 및 이용약관",
+      footer_disclaimer: "면책조항: 본 툴의 시산 결과는 참고용 추정치이며 미래 수익이나 매각 가격을 보장하지 않습니다. 이용에 따른 책임은 사용자에게 있습니다.",
+      toast_copied: "클립보드에 복사되었습니다",
+      toast_saved: "시나리오가 저장되었습니다",
+      share_text: "앱·웹·SNS 사업의 '광고 ROAS·LTV 채산성 & 매각 가치평가'를 즉시 계산하는 무료 시뮬레이터 Pro!",
+      fmt_months: "개월",
+      fmt_years: "년",
+      fmt_one_time: "단발성 구매",
+      fmt_avg_stay: "평균 유지",
+      fmt_eff_cpa: "실질 CPA",
+      fmt_target_roas: "목표 ROAS",
+      fmt_annual: "연간 영업이익",
+      fmt_eff_hourly: "실질 시급",
+      fmt_net_proceeds: "수수료·세금 공제 후 예상 실수령액",
+      fmt_buyer_payback: "매수자 관점 투자 회수 기간: 약 {y}년 ({m}개월)",
+      fmt_val_range: "계절 변동 버퍼 평가 범위: 보수적(-20%) {low} ~ 강세(+20%) {high}",
+      fmt_scenario_default: "시나리오"
+    },
+es: {
+      brand_badge: "UNIT ECONOMICS & M&A VALUATION PRO",
+      app_title: "Calculadora Pro de ROAS, LTV y Valoración de Salida (App, SaaS y Web)",
+      btn_lock: "Bloqueo Vista",
+      btn_unlock: "Desbloquear",
+      btn_share: "Compartir App",
+      lock_banner: "🔒 Modo Presentación (Bloqueado) — Los campos están bloqueados para evitar cambios accidentales.",
+      toast_locked: "Actualmente bloqueado (toca el candado arriba a la derecha para desbloquear)",
+      preset_section_title: "⚡ Plantillas Rápidas por Modelo de Negocio",
+      preset_hint: "El resaltado se desactiva automáticamente al editar valores manualmente",
+      model_app_sub: "📱 App Suscripción (Estándar)",
+      model_saas_b2b: "💼 SaaS B2B (ARPU Alto)",
+      model_ec_d2c: "🛍️ D2C / E-Commerce Recurrente",
+      model_media_sns: "📣 Web Media / Cuenta SNS (CPA=0, 18x)",
+      input_card_title: "📊 Parámetros de Negocio y Publicidad",
+      btn_reset: "↺ Restablecer",
+      confirm_reset: "¿Restablecer todos los parámetros a sus valores iniciales?",
+      toast_reset: "Valores restablecidos",
+      lbl_currency: "Símbolo de Moneda",
+      acc_ad_calc: "🧮 Calculadora Inversa: Presupuesto → Usuarios",
+      lbl_ad_budget: "Presupuesto Mensual de Anuncios",
+      lbl_calc_cpa: "CPA Objetivo",
+      lbl_est_acquisitions: "Nuevos usuarios estimados: ",
+      btn_apply_reverse: "⬇️ Aplicar a Nuevos Usuarios y CPA",
+      lbl_new_users: "Nuevos Usuarios / Descargas al Mes",
+      hint_new_users: "Ej: 1,000 usuarios / descargas",
+      lbl_cvr: "Tasa de Conversión a Pago CVR (%)",
+      hint_cvr: "100% para venta directa EC/SaaS",
+      lbl_cpa: "Costo por Adquisición CPA (por usuario/DL)",
+      hint_cpa: "0 = Tráfico 100% Orgánico",
+      btn_cpa_zero: "0 (Orgánico)",
+      lbl_arpu: "ARPU de Cliente de Pago (Mensual / Único)",
+      acc_tier_pricing: "💎 Sintetizador de Precios en 3 Niveles (ARPU Ponderado)",
+      lbl_tier_low: "Precio Plan Básico",
+      lbl_tier_mid: "Precio Plan Pro",
+      lbl_tier_high: "Precio Plan Empresa",
+      lbl_tier_ratio: "Cuota (%)",
+      lbl_weighted_arpu: "ARPU Promedio Ponderado: ",
+      warn_ratio_100: " (*Se recomienda sumar 100%)",
+      btn_apply_tier: "⬇️ Aplicar al ARPU de Cliente de Pago",
+      lbl_churn: "Tasa de Cancelación Mensual Churn (%)",
+      hint_churn: "0% = Modelo de Pago Único",
+      btn_churn_0: "0% Pago Único",
+      btn_churn_25: "25% 4 compras/año (EC)",
+      btn_churn_10: "10% Suscripción Estándar",
+      lbl_fee: "Comisión de Plataforma / Pasarela (%)",
+      btn_fee_30: "30% Tienda Estándar",
+      btn_fee_15: "15% PyME Tienda",
+      btn_fee_36: "3.6% Pago Web",
+      btn_fee_0: "0% Directo/Ads",
+      lbl_margin: "Margen Bruto (%)",
+      hint_margin: "85–95% típico en Apps/SaaS",
+      lbl_fixed_cost: "Costos Fijos Mensuales (Servidores, etc.)",
+      lbl_annual_cost: "Otros Gastos Anuales (Impuestos/Gestión)",
+      acc_advanced: "⚙️ Ajustes Avanzados: Publicidad Gratuita y M&A",
+      lbl_free_ad_arpu: "Ingreso Mensual por Anuncios por Usuario Gratuito (ARPU_Ad)",
+      hint_free_ad: "0 = Sin anuncios",
+      lbl_agency_fee: "Comisión de Agencia Publicitaria (%)",
+      btn_agency_0: "0% Interno",
+      btn_agency_20: "20% Agencia",
+      lbl_ramp_up: "Periodo de Arranque / Ramp-up (Meses)",
+      lbl_target_margin: "Margen Operativo Objetivo (%)",
+      lbl_owner_hours: "Horas Mensuales del Operador (h)",
+      lbl_owner_rate: "Tarifa por Hora Estimada",
+      lbl_multiple: "Múltiplo de Valoración (x Beneficio Mensual)",
+      lbl_broker_fee: "Comisión de Intermediario M&A (%)",
+      lbl_tax_rate: "Tasa Impositiva Efectiva (%)",
+      result_card_title: "📈 Diagnóstico de Rentabilidad y Valoración M&A",
+      kpi_ltv: "Valor de Vida del Cliente Neto (LTV)",
+      kpi_ltv_cac: "Relación LTV / CAC",
+      kpi_payback: "Periodo de Recuperación (Payback)",
+      kpi_roas: "ROAS de Equilibrio / Objetivo",
+      kpi_monthly_op: "Beneficio Operativo Mensual",
+      kpi_true_net: "Beneficio Neto Real (tras labor) / Tarifa Hora",
+      badge_ltv_good: "Saludable · Escalar Ads (≥ 3.0x)",
+      badge_ltv_warn: "Optimizable (1.0–2.9x)",
+      badge_ltv_bad: "Pérdida por Adquisición (< 1.0x)",
+      badge_organic: "Cero Gasto Publicitario (Alto Margen)",
+      val_title: "🏢 Valoración Estimada de Venta (M&A Exit Valuation)",
+      basis_surface: "Base Beneficio Operativo\n(Operado por Dueño)",
+      basis_true: "Base Beneficio Neto Real\n(Inversores / Externalizado)",
+      sens_title: "🔍 Análisis de Sensibilidad (Impacto de Mejoras)",
+      sens_cpa: "Aumento beneficio anual si CPA mejora 10%:",
+      sens_churn: "Aumento valoración si Churn baja 1%:",
+      sens_ramp: "Beneficio acumulado Año 1 (con Ramp-up):",
+      btn_save_scenario: "💾 Guardar Escenario para Comparar",
+      btn_copy_report: "📋 Copiar Informe Formateado",
+      btn_print_report: "🖨️ Imprimir / Guardar PDF",
+      btn_share_result: "🔗 Compartir esta Herramienta",
+      disclaimer_text: "*Aviso legal: Los cálculos de LTV, ROAS, recuperación, beneficio y valoración son estimaciones orientativas y no garantizan resultados futuros ni precios reales de venta. El usuario asume toda la responsabilidad por su uso.",
+      comp_title: "📊 Comparativa de Escenarios Guardados (Beneficio y Valoración)",
+      btn_copy_comp: "📋 Copiar Lista Comparativa",
+      comp_empty: "Aún no hay escenarios guardados. Pulsa 'Guardar Escenario para Comparar' para analizar varias opciones.",
+      guide_h2: "Guía de Valoración de Apps, Múltiplos SaaS y Punto de Equilibrio ROAS",
+      guide_p1: "Ya sea que desarrolles una app móvil, escales un SaaS B2B o monetices una web o cuenta social, conocer tus métricas unitarias es vital. Esta herramienta funciona como calculadora de valoración de apps, punto de equilibrio ROAS y relación LTV/CAC directamente en tu navegador sin servidores externos.",
+      guide_h3_1: "1. Cómo interpretar la relación LTV / CAC y el ROAS de equilibrio",
+      guide_p2: "Una relación LTV / CAC igual o superior a 3.0x indica una base sólida para escalar campañas de pago. Si es inferior a 1.0x, cada nuevo cliente genera pérdidas y requiere mejorar la conversión (CVR) o reducir la cancelación (Churn).",
+      guide_h3_2: "2. Cómo se calcula la valoración de venta de webs, apps y cuentas",
+      guide_p3: "En operaciones de micro-M&A, los activos digitales suelen valorarse entre 12x y 36x el beneficio neto mensual. Los compradores institucionales descuentan las horas del fundador para evaluar el beneficio neto real y el retorno de inversión.",
+      faq_heading: "Preguntas Frecuentes (FAQ)",
+      faq_q1: "Q1. ¿Puedo calcular negocios sin gasto publicitario (tráfico orgánico SEO/SNS)?",
+      faq_a1: "Sí. Establece el CPA en 0 para modelar negocios orgánicos y calcular su beneficio y valoración de salida.",
+      faq_q2: "Q2. ¿Se envían mis datos financieros a algún servidor externo?",
+      faq_a2: "No. Todos los datos permanecen exclusivamente en el almacenamiento local (LocalStorage) de tu navegador.",
+      faq_q3: "Q3. ¿Admite apps de pago único y tiendas e-commerce recurrentes?",
+      faq_a3: "Sí. Un Churn del 0% modela compras únicas, mientras que el 25% modela tiendas con 4 compras anuales de media.",
+      privacy_link: "Política de Privacidad y Términos",
+      footer_disclaimer: "Aviso legal: Las estimaciones tienen fines meramente informativos y no garantizan ingresos futuros ni precios de venta.",
+      toast_copied: "Copiado al portapapeles",
+      toast_saved: "Escenario guardado",
+      share_text: "¡Prueba esta Calculadora Pro gratuita de ROAS, LTV y Valoración de Salida para Apps y SaaS!",
+      fmt_months: "meses",
+      fmt_years: "años",
+      fmt_one_time: "Compra única",
+      fmt_avg_stay: "Vida media",
+      fmt_eff_cpa: "CPA Efectivo",
+      fmt_target_roas: "ROAS Objetivo",
+      fmt_annual: "Beneficio Anual",
+      fmt_eff_hourly: "Tarifa Hora Real",
+      fmt_net_proceeds: "Neto estimado tras comisión e impuestos",
+      fmt_buyer_payback: "Recuperación para comprador: ~{y} años ({m} meses)",
+      fmt_val_range: "Rango estacional: Conservador (-20%) {low} – Optimista (+20%) {high}",
+      fmt_scenario_default: "Escenario"
+    },
+    pt: {
+      brand_badge: "UNIT ECONOMICS & M&A VALUATION PRO",
+      app_title: "Calculadora Pro de ROAS, LTV e Valuation de Venda (App, SaaS e Web)",
+      btn_lock: "Bloquear Tela",
+      btn_unlock: "Desbloquear",
+      btn_share: "Compartilhar",
+      lock_banner: "🔒 Modo Apresentação (Bloqueado) — Os campos estão bloqueados contra alterações acidentais.",
+      toast_locked: "Bloqueado no momento (toque no cadeado no topo direito para liberar)",
+      preset_section_title: "⚡ Modelos de Negócio Pré-definidos",
+      preset_hint: "O destaque desativa automaticamente ao editar valores manualmente",
+      model_app_sub: "📱 App Assinatura (Padrão)",
+      model_saas_b2b: "💼 SaaS B2B (Ticket Alto)",
+      model_ec_d2c: "🛍️ D2C / E-Commerce Recorrente",
+      model_media_sns: "📣 Mídia Web / Conta SNS (CPA=0, 18x)",
+      input_card_title: "📊 Parâmetros de Negócio e Anúncios",
+      btn_reset: "↺ Restaurar Padrão",
+      confirm_reset: "Restaurar todos os parâmetros para os valores iniciais?",
+      toast_reset: "Valores restaurados",
+      lbl_currency: "Símbolo da Moeda",
+      acc_ad_calc: "🧮 Calculadora Reversa: Orçamento → Aquisições",
+      lbl_ad_budget: "Orçamento Mensal de Anúncios",
+      lbl_calc_cpa: "CPA Estimado",
+      lbl_est_acquisitions: "Novos usuários estimados: ",
+      btn_apply_reverse: "⬇️ Aplicar em Novos Usuários e CPA",
+      lbl_new_users: "Novos Usuários / Downloads por Mês",
+      hint_new_users: "Ex: 1.000 usuários / DLs",
+      lbl_cvr: "Taxa de Conversão Paga CVR (%)",
+      hint_cvr: "100% para venda direta EC/SaaS",
+      lbl_cpa: "Custo por Aquisição CPA (por usuário/DL)",
+      hint_cpa: "0 = Tráfego 100% Orgânico",
+      btn_cpa_zero: "0 (Orgânico)",
+      lbl_arpu: "ARPU de Cliente Pago (Mensal / Único)",
+      acc_tier_pricing: "💎 Sintetizador de Planos em 3 Níveis (ARPU Ponderado)",
+      lbl_tier_low: "Preço Plano Básico",
+      lbl_tier_mid: "Preço Plano Pro",
+      lbl_tier_high: "Preço Plano Enterprise",
+      lbl_tier_ratio: "Participação (%)",
+      lbl_weighted_arpu: "ARPU Médio Ponderado: ",
+      warn_ratio_100: " (*Soma de 100% recomendada)",
+      btn_apply_tier: "⬇️ Aplicar ao ARPU de Cliente Pago",
+      lbl_churn: "Taxa de Cancelamento Mensal Churn (%)",
+      hint_churn: "0% = Compra Única",
+      btn_churn_0: "0% Compra Única",
+      btn_churn_25: "25% 4x/ano (EC)",
+      btn_churn_10: "10% Assinatura Padrão",
+      lbl_fee: "Taxa da Plataforma / Pagamento (%)",
+      btn_fee_30: "30% Loja Padrão",
+      btn_fee_15: "15% Loja Reduzida",
+      btn_fee_36: "3.6% Checkout Web",
+      btn_fee_0: "0% Próprio/Ads",
+      lbl_margin: "Margem Bruta (%)",
+      hint_margin: "85–95% típico para Apps/SaaS",
+      lbl_fixed_cost: "Custo Fixo Mensal (Servidores, etc.)",
+      lbl_annual_cost: "Outras Despesas Anuais (Impostos/Taxas)",
+      acc_advanced: "⚙️ Configurações Avançadas: Ads Gratuitos e M&A",
+      lbl_free_ad_arpu: "Receita Mensal de Anúncios por Usuário Grátis (ARPU_Ad)",
+      hint_free_ad: "0 = Sem anúncios",
+      lbl_agency_fee: "Taxa de Gestão de Agência (%)",
+      btn_agency_0: "0% Interno",
+      btn_agency_20: "20% Agência",
+      lbl_ramp_up: "Período de Ramp-up (Meses)",
+      lbl_target_margin: "Margem Operacional Alvo (%)",
+      lbl_owner_hours: "Horas Mensais do Operador (h)",
+      lbl_owner_rate: "Valor Hora Estimado",
+      lbl_multiple: "Múltiplo de Valuation (x Lucro Mensal)",
+      lbl_broker_fee: "Comissão de Corretagem M&A (%)",
+      lbl_tax_rate: "Alíquota Efetiva de Imposto (%)",
+      result_card_title: "📈 Diagnóstico Financeiro e Valuation de Saída",
+      kpi_ltv: "Valor do Tempo de Vida Líquido (LTV)",
+      kpi_ltv_cac: "Relação LTV / CAC",
+      kpi_payback: "Tempo de Retorno (Payback)",
+      kpi_roas: "ROAS de Equilíbrio / Alvo",
+      kpi_monthly_op: "Lucro Operacional Mensal",
+      kpi_true_net: "Lucro Líquido Real (após horas) / Valor Hora",
+      badge_ltv_good: "Saudável · Escalar Ads (≥ 3.0x)",
+      badge_ltv_warn: "Atenção · Otimizar (1.0–2.9x)",
+      badge_ltv_bad: "Prejuízo na Aquisição (< 1.0x)",
+      badge_organic: "Custo Zero de Mídia (Alta Margem)",
+      val_title: "🏢 Valuation Estimado de Venda (M&A Exit Valuation)",
+      basis_surface: "Base Lucro Operacional\n(Operação Própria)",
+      basis_true: "Base Lucro Líquido Real\n(Investidores / Terceirizado)",
+      sens_title: "🔍 Análise de Sensibilidade (Impacto de Melhorias)",
+      sens_cpa: "Ganho de lucro anual se CPA melhorar 10%:",
+      sens_churn: "Ganho de valuation se Churn cair 1%:",
+      sens_ramp: "Lucro acumulado Ano 1 (com Ramp-up):",
+      btn_save_scenario: "💾 Salvar Cenário para Comparação",
+      btn_copy_report: "📋 Copiar Relatório Formatado",
+      btn_print_report: "🖨️ Imprimir / Salvar PDF",
+      btn_share_result: "🔗 Compartilhar esta Calculadora",
+      disclaimer_text: "*Aviso legal: Os valores de LTV, ROAS, payback, lucro e valuation calculados são estimativas de referência e não garantem resultados futuros ou preços reais de venda. O usuário assume total responsabilidade pelo uso.",
+      comp_title: "📊 Comparação de Cenários Salvos (Lucro e Valuation)",
+      btn_copy_comp: "📋 Copiar Lista Comparativa",
+      comp_empty: "Nenhum cenário salvo ainda. Clique em 'Salvar Cenário para Comparação' para comparar planos lado a lado.",
+      guide_h2: "Guia de Valuation de Apps, Múltiplos SaaS e Ponto de Equilíbrio ROAS",
+      guide_p1: "Seja desenvolvendo um aplicativo independente, escalando um SaaS B2B ou monetizando sites e redes sociais, dominar o unit economics é essencial. Esta ferramenta calcula LTV/CAC, ROAS de equilíbrio e valuation de venda diretamente no navegador.",
+      guide_h3_1: "1. Como interpretar a relação LTV / CAC e o ROAS de equilíbrio",
+      guide_p2: "Uma relação LTV / CAC de 3.0x ou superior indica saúde financeira para escalar anúncios pagos. Abaixo de 1.0x, cada aquisição gera prejuízo, exigindo melhorias na conversão (CVR) ou retenção.",
+      guide_h3_2: "2. Como funciona o valuation na venda de apps, sites e contas",
+      guide_p3: "No mercado de micro-M&A, ativos digitais são avaliados entre 12x e 36x o lucro líquido mensal. Compradores profissionais descontam as horas do fundador para calcular o lucro líquido real e o payback da aquisição.",
+      faq_heading: "Perguntas Frequentes (FAQ)",
+      faq_q1: "Q1. Posso calcular negócios sem gasto com anúncios (tráfego orgânico)?",
+      faq_a1: "Sim. Basta definir o CPA como 0 para simular negócios orgânicos de conteúdo ou redes sociais.",
+      faq_q2: "Q2. Meus dados são enviados para algum servidor externo?",
+      faq_a2: "Não. Todos os dados ficam salvos apenas no LocalStorage do seu próprio navegador.",
+      faq_q3: "Q3. Suporta apps de compra única e e-commerce recorrente?",
+      faq_a3: "Sim. Churn 0% calcula compra única; 25% calcula recompra média de 4 vezes ao ano.",
+      privacy_link: "Política de Privacidade e Termos",
+      footer_disclaimer: "Aviso legal: As estimativas são apenas informativas e não garantem lucros futuros ou valores de venda.",
+      toast_copied: "Copiado para a área de transferência",
+      toast_saved: "Cenário salvo",
+      share_text: "Conheça esta Calculadora Pro gratuita de ROAS, LTV e Valuation para Apps e SaaS!",
+      fmt_months: "meses",
+      fmt_years: "anos",
+      fmt_one_time: "Compra única",
+      fmt_avg_stay: "Retenção média",
+      fmt_eff_cpa: "CPA Efetivo",
+      fmt_target_roas: "ROAS Alvo",
+      fmt_annual: "Lucro Anual",
+      fmt_eff_hourly: "Valor Hora Real",
+      fmt_net_proceeds: "Líquido estimado após taxas e impostos",
+      fmt_buyer_payback: "Payback do comprador: ~{y} anos ({m} meses)",
+      fmt_val_range: "Faixa sazonal: Conservador (-20%) {low} – Otimista (+20%) {high}",
+      fmt_scenario_default: "Cenário"
+    },
+    fr: {
+      brand_badge: "UNIT ECONOMICS & M&A VALUATION PRO",
+      app_title: "Calculateur Pro ROAS, LTV & Valorisation de Cession (App, SaaS, Web)",
+      btn_lock: "Verrouiller",
+      btn_unlock: "Déverrouiller",
+      btn_share: "Partager",
+      lock_banner: "🔒 Mode Présentation (Verrouillé) — Les champs sont verrouillés pour éviter toute modification.",
+      toast_locked: "Actuellement verrouillé (appuyez sur le cadenas en haut à droite)",
+      preset_section_title: "⚡ Modèles Économiques Préconfigurés",
+      preset_hint: "La surbrillance se désactive automatiquement lors d'une modification manuelle",
+      model_app_sub: "📱 App Abonnement (Std)",
+      model_saas_b2b: "💼 SaaS B2B (ARPU Élevé)",
+      model_ec_d2c: "🛍️ D2C / E-Commerce Récurrent",
+      model_media_sns: "📣 Média Web / Compte SNS (CPA=0, 18x)",
+      input_card_title: "📊 Paramètres Business & Publicité",
+      btn_reset: "↺ Réinitialiser",
+      confirm_reset: "Réinitialiser tous les paramètres par défaut ?",
+      toast_reset: "Paramètres réinitialisés",
+      lbl_currency: "Symbole Monétaire",
+      acc_ad_calc: "🧮 Calculateur Inversé : Budget Pub → Acquisitions",
+      lbl_ad_budget: "Budget Publicitaire Mensuel",
+      lbl_calc_cpa: "CPA Cible",
+      lbl_est_acquisitions: "Nouveaux utilisateurs estimés : ",
+      btn_apply_reverse: "⬇️ Appliquer aux Nouveaux Utilisateurs & CPA",
+      lbl_new_users: "Nouveaux Utilisateurs / Téléchargements par Mois",
+      hint_new_users: "Ex : 1 000 utilisateurs / DL",
+      lbl_cvr: "Taux de Conversion Payant CVR (%)",
+      hint_cvr: "100% pour achat direct EC/SaaS",
+      lbl_cpa: "Coût par Acquisition CPA (par utilisateur/DL)",
+      hint_cpa: "0 = Trafic 100% Organique",
+      btn_cpa_zero: "0 (Organique)",
+      lbl_arpu: "ARPU Client Payant (Mensuel / Unique)",
+      acc_tier_pricing: "💎 Synthétiseur de Tarifs 3 Niveaux (ARPU Pondéré)",
+      lbl_tier_low: "Prix Offre Basique",
+      lbl_tier_mid: "Prix Offre Pro",
+      lbl_tier_high: "Prix Offre Entreprise",
+      lbl_tier_ratio: "Part (%)",
+      lbl_weighted_arpu: "ARPU Moyen Pondéré : ",
+      warn_ratio_100: " (*Total de 100% recommandé)",
+      btn_apply_tier: "⬇️ Appliquer à l'ARPU Client Payant",
+      lbl_churn: "Taux d'Attrition Mensuel Churn (%)",
+      hint_churn: "0% = Achat Unique",
+      btn_churn_0: "0% Achat Unique",
+      btn_churn_25: "25% 4 achats/an (EC)",
+      btn_churn_10: "10% Abonnement Std",
+      lbl_fee: "Commission Plateforme / Paiement (%)",
+      btn_fee_30: "30% Store Std",
+      btn_fee_15: "15% Store Réduit",
+      btn_fee_36: "3.6% Paiement Web",
+      btn_fee_0: "0% Direct/Pub",
+      lbl_margin: "Marge Brute (%)",
+      hint_margin: "85–95% typique pour Apps/SaaS",
+      lbl_fixed_cost: "Coûts Fixes Mensuels (Serveurs, etc.)",
+      lbl_annual_cost: "Autres Dépenses Annuelles (Taxes/Gestion)",
+      acc_advanced: "⚙️ Réglages Avancés : Pub Gratuite & Valorisation M&A",
+      lbl_free_ad_arpu: "Revenu Pub Mensuel par Utilisateur Gratuit (ARPU_Ad)",
+      hint_free_ad: "0 = Sans publicité",
+      lbl_agency_fee: "Frais d'Agence Publicitaire (%)",
+      btn_agency_0: "0% Interne",
+      btn_agency_20: "20% Agence",
+      lbl_ramp_up: "Période de Montée en Charge (Mois)",
+      lbl_target_margin: "Marge Opérationnelle Cible (%)",
+      lbl_owner_hours: "Heures Mensuelles de l'Exploitant (h)",
+      lbl_owner_rate: "Taux Horaire Estimé",
+      lbl_multiple: "Multiple de Valorisation (x Bénéfice Mensuel)",
+      lbl_broker_fee: "Commission Intermédiaire M&A (%)",
+      lbl_tax_rate: "Taux d'Imposition Effectif (%)",
+      result_card_title: "📈 Diagnostic Rentabilité & Valorisation de Cession",
+      kpi_ltv: "Valeur Vie Client Nette (LTV)",
+      kpi_ltv_cac: "Ratio LTV / CAC",
+      kpi_payback: "Délai de Récupération (Payback)",
+      kpi_roas: "ROAS Seuil de Rentabilité / Cible",
+      kpi_monthly_op: "Bénéfice Opérationnel Mensuel",
+      kpi_true_net: "Bénéfice Net Réel (après heures) / Taux Horaire",
+      badge_ltv_good: "Sain · Scaler les Pubs (≥ 3.0x)",
+      badge_ltv_warn: "À Optimiser (1.0–2.9x)",
+      badge_ltv_bad: "Déficitaire à l'Acquisition (< 1.0x)",
+      badge_organic: "Zéro Dépense Pub (Forte Marge)",
+      val_title: "🏢 Valorisation Estimée de Cession (M&A Exit Valuation)",
+      basis_surface: "Base Bénéfice Opérationnel\n(Exploitation Solo)",
+      basis_true: "Base Bénéfice Net Réel\n(Investisseurs / Externalisé)",
+      sens_title: "🔍 Analyse de Sensibilité (Impact des Optimisations)",
+      sens_cpa: "Gain annuel si CPA amélioré de 10% :",
+      sens_churn: "Gain valorisation si Churn réduit de 1% :",
+      sens_ramp: "Bénéfice cumulé Année 1 (avec Ramp-up) :",
+      btn_save_scenario: "💾 Enregistrer ce Scénario",
+      btn_copy_report: "📋 Copier le Rapport Formaté",
+      btn_print_report: "🖨️ Imprimer / Enregistrer PDF",
+      btn_share_result: "🔗 Partager cet Outil",
+      disclaimer_text: "*Clause de non-responsabilité : Les chiffres calculés (LTV, ROAS, payback, bénéfices, valorisation) sont fournis à titre indicatif et ne garantissent ni les revenus futurs ni le prix de vente réel.",
+      comp_title: "📊 Comparaison des Scénarios Enregistrés",
+      btn_copy_comp: "📋 Copier la Liste Comparative",
+      comp_empty: "Aucun scénario enregistré. Cliquez sur 'Enregistrer ce Scénario' pour comparer plusieurs hypothèses.",
+      guide_h2: "Guide de Valorisation d'App, Multiples SaaS et Seuil de Rentabilité ROAS",
+      guide_p1: "Que vous développiez une application mobile, un SaaS B2B ou un site média, maîtriser votre unit economics est indispensable. Cet outil calcule instantanément le ratio LTV/CAC, le ROAS seuil et la valorisation de revente directement dans votre navigateur.",
+      guide_h3_1: "1. Interpréter le ratio LTV / CAC et le ROAS seuil",
+      guide_p2: "Un ratio LTV / CAC supérieur ou égal à 3.0x permet d'accélérer sereinement l'acquisition payante. En dessous de 1.0x, chaque acquisition génère une perte nette.",
+      guide_h3_2: "2. Fonctionnement de la valorisation M&A d'apps et de sites",
+      guide_p3: "Sur le marché du micro-M&A, la valorisation se situe généralement entre 12x et 36x le bénéfice net mensuel, après déduction du temps de travail de l'exploitant pour les acheteurs financiers.",
+      faq_heading: "Questions Fréquentes (FAQ)",
+      faq_q1: "Q1. Puis-je simuler un business sans budget publicitaire (trafic organique) ?",
+      faq_a1: "Oui. Réglez simplement le CPA sur 0 pour évaluer un modèle 100% organique.",
+      faq_q2: "Q2. Mes données financières sont-elles envoyées sur un serveur ?",
+      faq_a2: "Non. Toutes vos données restent strictement dans le LocalStorage de votre navigateur.",
+      faq_q3: "Q3. L'outil gère-t-il les achats uniques et le e-commerce récurrent ?",
+      faq_a3: "Oui. Un Churn de 0% simule un achat unique, tandis que 25% simule 4 achats par an en moyenne.",
+      privacy_link: "Politique de Confidentialité & Mentions",
+      footer_disclaimer: "Clause de non-responsabilité : Les estimations sont fournies à titre indicatif uniquement et sans garantie de résultat.",
+      toast_copied: "Copié dans le presse-papiers",
+      toast_saved: "Scénario enregistré",
+      share_text: "Découvrez ce Calculateur Pro gratuit de ROAS, LTV et Valorisation M&A pour Apps & SaaS !",
+      fmt_months: "mois",
+      fmt_years: "ans",
+      fmt_one_time: "Achat unique",
+      fmt_avg_stay: "Durée moyenne",
+      fmt_eff_cpa: "CPA Effectif",
+      fmt_target_roas: "ROAS Cible",
+      fmt_annual: "Bénéfice Annuel",
+      fmt_eff_hourly: "Taux Horaire Réel",
+      fmt_net_proceeds: "Net estimé après commission & impôts",
+      fmt_buyer_payback: "Retour sur investissement acheteur : ~{y} ans ({m} mois)",
+      fmt_val_range: "Fourchette saisonnière : Prudent (-20%) {low} – Optimiste (+20%) {high}",
+      fmt_scenario_default: "Scénario"
+    },
+    de: {
+      brand_badge: "UNIT ECONOMICS & M&A VALUATION PRO",
+      app_title: "App-, SaaS- & Web-Rechner Pro: ROAS, LTV & Exit-Bewertung",
+      btn_lock: "Ansicht sperren",
+      btn_unlock: "Entsperren",
+      btn_share: "Tool teilen",
+      lock_banner: "🔒 Präsentationsmodus (Gesperrt) — Eingabefelder sind gegen versehentliche Änderungen geschützt.",
+      toast_locked: "Aktuell gesperrt (oben rechts auf das Schloss-Symbol tippen)",
+      preset_section_title: "⚡ Branchen-Geschäftsmodelle (1-Klick-Vorlagen)",
+      preset_hint: "Hervorhebung erlischt automatisch bei manueller Änderung",
+      model_app_sub: "📱 Abo-App (Standard)",
+      model_saas_b2b: "💼 B2B SaaS (Hoher ARPU)",
+      model_ec_d2c: "🛍️ D2C / Wiederkehrender E-Commerce",
+      model_media_sns: "📣 Web-Media / Social-Account (CPA=0, 18x)",
+      input_card_title: "📊 Geschäfts- & Werbeparameter",
+      btn_reset: "↺ Zurücksetzen",
+      confirm_reset: "Alle Parameter auf Standardwerte zurücksetzen?",
+      toast_reset: "Auf Standardwerte zurückgesetzt",
+      lbl_currency: "Währungssymbol",
+      acc_ad_calc: "🧮 Rückwärtsrechner: Werbebudget → Neukunden",
+      lbl_ad_budget: "Monatliches Werbebudget",
+      lbl_calc_cpa: "Ziel-CPA",
+      lbl_est_acquisitions: "Geschätzte Neukunden: ",
+      btn_apply_reverse: "⬇️ In Neukunden & CPA übernehmen",
+      lbl_new_users: "Monatliche Neukunden / Downloads",
+      hint_new_users: "z.B. 1.000 Nutzer / DLs",
+      lbl_cvr: "Bezahlte Conversion-Rate CVR (%)",
+      hint_cvr: "100% bei Direktkauf (EC/SaaS)",
+      lbl_cpa: "Akquisekosten CPA (pro Nutzer/DL)",
+      hint_cpa: "0 = 100% organischer Traffic",
+      btn_cpa_zero: "0 (Organisch)",
+      lbl_arpu: "Zahlender Kunden-ARPU (Monatlich / Einmalig)",
+      acc_tier_pricing: "💎 3-Stufen-Preismodell (Gewichteter ARPU)",
+      lbl_tier_low: "Basis-Tarif Preis",
+      lbl_tier_mid: "Pro-Tarif Preis",
+      lbl_tier_high: "Enterprise-Tarif Preis",
+      lbl_tier_ratio: "Anteil (%)",
+      lbl_weighted_arpu: "Gewichteter Durchschnitts-ARPU: ",
+      warn_ratio_100: " (*100% Summe empfohlen)",
+      btn_apply_tier: "⬇️ In zahlenden Kunden-ARPU übernehmen",
+      lbl_churn: "Monatliche Kündigungsrate Churn (%)",
+      hint_churn: "0% = Einmalkauf-Modell",
+      btn_churn_0: "0% Einmalkauf",
+      btn_churn_25: "25% 4x/Jahr (EC)",
+      btn_churn_10: "10% Abo Standard",
+      lbl_fee: "Plattform- / Zahlungsgebühr (%)",
+      btn_fee_30: "30% Store Standard",
+      btn_fee_15: "15% Store Ermäßigt",
+      btn_fee_36: "3.6% Web-Checkout",
+      btn_fee_0: "0% Direkt/Ads",
+      lbl_margin: "Bruttomarge (%)",
+      hint_margin: "85–95% typisch für Apps/SaaS",
+      lbl_fixed_cost: "Monatliche Fixkosten (Server usw.)",
+      lbl_annual_cost: "Jährliche sonstige Kosten (Steuern/Verwaltung)",
+      acc_advanced: "⚙️ Erweiterte Einstellungen: Free-Ads & M&A-Bewertung",
+      lbl_free_ad_arpu: "Monatlicher Werbeumsatz pro Gratis-Nutzer (ARPU_Ad)",
+      hint_free_ad: "0 = Keine Werbung",
+      lbl_agency_fee: "Werbeagentur-Gebühr (%)",
+      btn_agency_0: "0% Inhouse",
+      btn_agency_20: "20% Agentur",
+      lbl_ramp_up: "Anlaufphase / Ramp-up (Monate)",
+      lbl_target_margin: "Ziel-Betriebsmarge (%)",
+      lbl_owner_hours: "Monatliche Arbeitsstunden Betreiber (h)",
+      lbl_owner_rate: "Kalkulatorischer Stundensatz",
+      lbl_multiple: "Verkaufs-Multiplikator (x Monatsgewinn)",
+      lbl_broker_fee: "M&A-Maklergebühr (%)",
+      lbl_tax_rate: "Effektiver Steuersatz (%)",
+      result_card_title: "📈 Rentabilitäts- & Exit-Bewertungsbericht",
+      kpi_ltv: "Netto-Kundenwert (LTV)",
+      kpi_ltv_cac: "LTV / CAC Verhältnis",
+      kpi_payback: "Amortisationszeit (Payback)",
+      kpi_roas: "Break-Even / Ziel-ROAS",
+      kpi_monthly_op: "Monatlicher Betriebsgewinn",
+      kpi_true_net: "Reingewinn (nach Arbeitszeit) / Stundenlohn",
+      badge_ltv_good: "Gesund · Ads skalieren (≥ 3.0x)",
+      badge_ltv_warn: "Optimierungsbedarf (1.0–2.9x)",
+      badge_ltv_bad: "Verlust pro Neukunde (< 1.0x)",
+      badge_organic: "Null Werbekosten (Hohe Marge)",
+      val_title: "🏢 Geschätzter Unternehmensverkaufswert (Exit Valuation)",
+      basis_surface: "Basis Betriebsgewinn\n(Selbstbetrieb)",
+      basis_true: "Basis Reingewinn nach Arbeit\n(Investoren / Outsourcing)",
+      sens_title: "🔍 Sensitivitätsanalyse (Optimierungseffekte)",
+      sens_cpa: "Jährliches Gewinnplus bei 10% besserem CPA:",
+      sens_churn: "Bewertungsplus bei 1% weniger Churn:",
+      sens_ramp: "Kumulierter Gewinn Jahr 1 (inkl. Ramp-up):",
+      btn_save_scenario: "💾 Szenario zur Vergleichsliste hinzufügen",
+      btn_copy_report: "📋 Formatierten Bericht kopieren",
+      btn_print_report: "🖨️ Drucken / Als PDF speichern",
+      btn_share_result: "🔗 Rechner mit Kollegen teilen",
+      disclaimer_text: "*Haftungsausschluss: Alle berechneten LTV-, ROAS-, Gewinn- und Verkaufswerte sind unverbindliche Richtwerte ohne Gewähr für zukünftige Erträge oder tatsächliche Verkaufspreise.",
+      comp_title: "📊 Vergleich gespeicherter Szenarien",
+      btn_copy_comp: "📋 Vergleichsliste kopieren",
+      comp_empty: "Noch keine Szenarien gespeichert. Klicken Sie auf 'Szenario zur Vergleichsliste hinzufügen', um Varianten zu vergleichen.",
+      guide_h2: "Leitfaden: App-Bewertung, SaaS-Multiplikatoren & ROAS Break-Even",
+      guide_p1: "Ob Indie-App, B2B-SaaS oder Content-Website – fundierte Unit Economics entscheiden über profitables Wachstum. Dieser Rechner ermittelt LTV/CAC, Break-Even-ROAS und Exit-Bewertung direkt im Browser ohne externe Server.",
+      guide_h3_1: "1. LTV / CAC Verhältnis und Break-Even-ROAS verstehen",
+      guide_p2: "Ein LTV/CAC-Verhältnis ab 3.0x signalisiert starke Unit Economics für skalierbare bezahlte Werbung. Werte unter 1.0x bedeuten Verlust pro Neukunde.",
+      guide_h3_2: "2. Wie App- und Website-Verkaufspreise ermittelt werden",
+      guide_p3: "Im Micro-M&A-Markt werden digitale Assets meist mit dem 12- bis 36-fachen Monatsgewinn bewertet, wobei professionelle Käufer den Arbeitsaufwand des Gründers abziehen.",
+      faq_heading: "Häufig gestellte Fragen (FAQ)",
+      faq_q1: "Q1. Kann ich Geschäfte ohne Werbekosten (organischer Traffic) berechnen?",
+      faq_a1: "Ja. Setzen Sie den CPA einfach auf 0, um rein organische Modelle zu simulieren.",
+      faq_q2: "Q2. Werden meine Finanzdaten an externe Server gesendet?",
+      faq_a2: "Nein. Alle Eingaben bleiben ausschließlich im LocalStorage Ihres Browsers.",
+      faq_q3: "Q3. Werden Einmalkauf-Apps und E-Commerce unterstützt?",
+      faq_a3: "Ja. 0% Churn berechnet Einmalkäufe, 25% entspricht durchschnittlich 4 Käufen pro Jahr.",
+      privacy_link: "Datenschutz & Nutzungsbedingungen",
+      footer_disclaimer: "Haftungsausschluss: Alle Berechnungen dienen nur zu Informationszwecken und garantieren keine zukünftigen Gewinne.",
+      toast_copied: "In die Zwischenablage kopiert",
+      toast_saved: "Szenario gespeichert",
+      share_text: "Kostenloser App & SaaS Unit Economics & Exit Valuation Rechner Pro!",
+      fmt_months: "Monate",
+      fmt_years: "Jahre",
+      fmt_one_time: "Einmalkauf",
+      fmt_avg_stay: "Ø Haltedauer",
+      fmt_eff_cpa: "Effektiver CPA",
+      fmt_target_roas: "Ziel-ROAS",
+      fmt_annual: "Jahresgewinn",
+      fmt_eff_hourly: "Effektiver Stundenlohn",
+      fmt_net_proceeds: "Geschätzter Nettoerlös nach Gebühr & Steuer",
+      fmt_buyer_payback: "Amortisation für Käufer: ca. {y} Jahre ({m} Monate)",
+      fmt_val_range: "Saisonale Spanne: Konservativ (-20%) {low} – Optimistisch (+20%) {high}",
+      fmt_scenario_default: "Szenario"
+    }
+  };
+
+  function t(key) {
+    const dict = translations[currentLang] || translations.ja;
+    return dict[key] !== undefined ? dict[key] : (translations.ja[key] || key);
+  }
+
+  function showToast(msg) {
+    const box = document.getElementById("toastBox");
+    box.textContent = msg;
+    box.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      box.classList.remove("show");
+    }, 2600);
+  }
+
+  function detectBrowserLang() {
+    const nav = (navigator.language || "ja").toLowerCase();
+    if (nav.startsWith("ja")) return "ja";
+    if (nav.startsWith("zh")) return "zh";
+    if (nav.startsWith("ko")) return "ko";
+    if (nav.startsWith("es")) return "es";
+    if (nav.startsWith("pt")) return "pt";
+    if (nav.startsWith("fr")) return "fr";
+    if (nav.startsWith("de")) return "de";
+    return "en";
+  }
+
+  function updateLanguage(selectedValue) {
+    const resolved = selectedValue === "AUTO" ? detectBrowserLang() : selectedValue;
+    currentLang = translations[resolved] ? resolved : "en";
+    document.documentElement.lang = currentLang;
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      const val = t(key);
+      if (el.tagName === "BUTTON" && val.includes("\n")) {
+        el.innerHTML = val.split("\n").map(line => escapeHtml(line)).join("<br>");
+      } else {
+        el.textContent = val;
+      }
+    });
+
+    const lockBtnLabel = document.querySelector("#btnLockToggle [data-i18n]");
+    if (lockBtnLabel) {
+      lockBtnLabel.textContent = isLocked ? t("btn_unlock") : t("btn_lock");
+    }
+
+    updateAdReverseCalc();
+    updateTierCalc();
+    calculateAll();
+    renderScenarios();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderContactEmail() {
+    const u = "kasimayu";
+    const d = "orion.ocn.ne.jp";
+    const addr = u + "@" + d;
+    const span = document.getElementById("contactSpan");
+    if (span) {
+      const a = document.createElement("a");
+      a.href = "mailto:" + addr;
+      a.textContent = "Contact: " + addr;
+      span.appendChild(a);
+    }
+  }
+
+  function togglePresentationLock() {
+    isLocked = !isLocked;
+    document.body.classList.toggle("locked-mode", isLocked);
+    const btn = document.getElementById("btnLockToggle");
+    const icon = document.getElementById("lockIcon");
+    const label = btn.querySelector("[data-i18n]");
+    btn.classList.toggle("is-locked", isLocked);
+    icon.textContent = isLocked ? "🔒" : "🔓";
+    label.textContent = isLocked ? t("btn_unlock") : t("btn_lock");
+  }
+
+  function notifyLocked() {
+    if (isLocked) {
+      showToast(t("toast_locked"));
+    }
+  }
+
+  function setQuickVal(inputId, value) {
+    if (isLocked) {
+      notifyLocked();
+      return;
+    }
+    const el = document.getElementById(inputId);
+    if (el) {
+      el.value = value;
+      onInputChanged();
+    }
+  }
+
+  function syncPresetHighlights() {
+    document.querySelectorAll(".quick-btn").forEach(btn => {
+      const targetId = btn.getAttribute("data-target");
+      const presetVal = btn.getAttribute("data-val");
+      const inputEl = document.getElementById(targetId);
+      if (!inputEl) return;
+
+      if (targetId === "currencySymbol") {
+        btn.classList.toggle("active", inputEl.value.trim() === presetVal);
+      } else {
+        const numInput = parseFloat(inputEl.value);
+        const numPreset = parseFloat(presetVal);
+        btn.classList.toggle("active", !isNaN(numInput) && Math.abs(numInput - numPreset) < 0.0001);
+      }
+    });
+
+    // Industry model highlight sync
+    const current = getInputs();
+    document.querySelectorAll(".btn-preset-model").forEach(btn => {
+      const modelKey = btn.getAttribute("data-model");
+      const m = INDUSTRY_PRESETS[modelKey];
+      if (!m) return;
+      const isMatch =
+        current.monthlyNewUsers === m.monthlyNewUsers &&
+        current.paidCvr === m.paidCvr &&
+        current.cpa === m.cpa &&
+        current.paidArpu === m.paidArpu &&
+        current.churnRate === m.churnRate &&
+        current.platformFee === m.platformFee &&
+        current.exitMultiple === m.exitMultiple;
+      btn.classList.toggle("active", isMatch);
+    });
+  }
+
+  function applyIndustryPreset(modelKey) {
+    if (isLocked) {
+      notifyLocked();
+      return;
+    }
+    const preset = INDUSTRY_PRESETS[modelKey];
+    if (!preset) return;
+    Object.keys(preset).forEach(key => {
+      const el = document.getElementById(key);
+      if (el) el.value = preset[key];
+    });
+    onInputChanged();
+  }
+
+  function resetToDefaults() {
+    if (isLocked) {
+      notifyLocked();
+      return;
+    }
+    if (!confirm(t("confirm_reset"))) return;
+    Object.keys(DEFAULTS).forEach(key => {
+      const el = document.getElementById(key);
+      if (el) el.value = DEFAULTS[key];
+    });
+    localStorage.removeItem(STORAGE_KEY);
+    onInputChanged();
+    showToast(t("toast_reset"));
+  }
+
+  function updateAdReverseCalc() {
+    const budget = Math.max(0, parseFloat(document.getElementById("calcAdBudget").value) || 0);
+    const targetCpa = Math.max(1, parseFloat(document.getElementById("calcTargetCpa").value) || 1);
+    const users = Math.floor(budget / targetCpa);
+    document.getElementById("calcResultUsers").textContent = users.toLocaleString();
+  }
+
+  function applyReverseCalc() {
+    if (isLocked) {
+      notifyLocked();
+      return;
+    }
+    const budget = Math.max(0, parseFloat(document.getElementById("calcAdBudget").value) || 0);
+    const targetCpa = Math.max(1, parseFloat(document.getElementById("calcTargetCpa").value) || 1);
+    const users = Math.floor(budget / targetCpa);
+    document.getElementById("monthlyNewUsers").value = users;
+    document.getElementById("cpa").value = targetCpa;
+    onInputChanged();
+  }
+
+  function updateTierCalc() {
+    const p1 = parseFloat(document.getElementById("tier1Price").value) || 0;
+    const s1 = parseFloat(document.getElementById("tier1Share").value) || 0;
+    const p2 = parseFloat(document.getElementById("tier2Price").value) || 0;
+    const s2 = parseFloat(document.getElementById("tier2Share").value) || 0;
+    const p3 = parseFloat(document.getElementById("tier3Price").value) || 0;
+    const s3 = parseFloat(document.getElementById("tier3Share").value) || 0;
+
+    const totalShare = s1 + s2 + s3;
+    const weighted = totalShare > 0 ? (p1 * s1 + p2 * s2 + p3 * s3) / totalShare : 0;
+    const cur = document.getElementById("currencySymbol").value || "¥";
+    document.getElementById("tierWeightedResult").textContent = formatMoney(weighted, cur);
+    document.getElementById("tierShareWarn").textContent =
+      Math.abs(totalShare - 100) > 0.01 ? t("warn_ratio_100") : "";
+  }
+
+  function applyTierArpu() {
+    if (isLocked) {
+      notifyLocked();
+      return;
+    }
+    const p1 = parseFloat(document.getElementById("tier1Price").value) || 0;
+    const s1 = parseFloat(document.getElementById("tier1Share").value) || 0;
+    const p2 = parseFloat(document.getElementById("tier2Price").value) || 0;
+    const s2 = parseFloat(document.getElementById("tier2Share").value) || 0;
+    const p3 = parseFloat(document.getElementById("tier3Price").value) || 0;
+    const s3 = parseFloat(document.getElementById("tier3Share").value) || 0;
+    const totalShare = s1 + s2 + s3;
+    const weighted = totalShare > 0 ? Math.round((p1 * s1 + p2 * s2 + p3 * s3) / totalShare) : 0;
+    document.getElementById("paidArpu").value = weighted;
+    onInputChanged();
+  }
+
+  function setValuationBasis(basis) {
+    valuationBasis = basis;
+    document.getElementById("btnBasisSurface").classList.toggle("active", basis === "surface");
+    document.getElementById("btnBasisTrue").classList.toggle("active", basis === "true");
+    calculateAll();
+  }
+
+  function getInputs() {
+    return {
+      currencySymbol: (document.getElementById("currencySymbol").value || "¥").trim(),
+      monthlyNewUsers: Math.max(0, parseFloat(document.getElementById("monthlyNewUsers").value) || 0),
+      paidCvr: Math.min(100, Math.max(0, parseFloat(document.getElementById("paidCvr").value) || 0)),
+      cpa: Math.max(0, parseFloat(document.getElementById("cpa").value) || 0),
+      paidArpu: Math.max(0, parseFloat(document.getElementById("paidArpu").value) || 0),
+      churnRate: Math.min(100, Math.max(0, parseFloat(document.getElementById("churnRate").value) || 0)),
+      platformFee: Math.min(100, Math.max(0, parseFloat(document.getElementById("platformFee").value) || 0)),
+      grossMargin: Math.min(100, Math.max(0, parseFloat(document.getElementById("grossMargin").value) || 0)),
+      monthlyFixedCost: Math.max(0, parseFloat(document.getElementById("monthlyFixedCost").value) || 0),
+      annualOtherCost: Math.max(0, parseFloat(document.getElementById("annualOtherCost").value) || 0),
+      freeAdArpu: Math.max(0, parseFloat(document.getElementById("freeAdArpu").value) || 0),
+      adAgencyFee: Math.max(0, parseFloat(document.getElementById("adAgencyFee").value) || 0),
+      rampUpMonths: Math.min(36, Math.max(0, parseFloat(document.getElementById("rampUpMonths").value) || 0)),
+      targetOpMargin: Math.min(95, Math.max(0, parseFloat(document.getElementById("targetOpMargin").value) || 0)),
+      ownerHours: Math.max(0, parseFloat(document.getElementById("ownerHours").value) || 0),
+      ownerHourlyRate: Math.max(0, parseFloat(document.getElementById("ownerHourlyRate").value) || 0),
+      exitMultiple: Math.max(1, parseFloat(document.getElementById("exitMultiple").value) || 1),
+      brokerFee: Math.min(50, Math.max(0, parseFloat(document.getElementById("brokerFee").value) || 0)),
+      taxRate: Math.min(70, Math.max(0, parseFloat(document.getElementById("taxRate").value) || 0))
+    };
+  }
+
+  function formatMoney(amount, symbol) {
+    const sign = amount < 0 ? "-" : "";
+    const abs = Math.abs(amount);
+    const hasDecimal = symbol === "$" || symbol === "€";
+    const formatted = hasDecimal && abs < 100
+      ? abs.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : Math.round(abs).toLocaleString();
+    return sign + symbol + formatted;
+  }
+
+  function computeMetrics(d) {
+    const cvr = d.paidCvr / 100;
+    const churn = d.churnRate / 100;
+    const fee = d.platformFee / 100;
+    const margin = d.grossMargin / 100;
+    const agency = d.adAgencyFee / 100;
+    const targetMargin = d.targetOpMargin / 100;
+
+    // Lifespan in months (0% churn = 1.0 one-time purchase)
+    const lifespanMonths = churn === 0 ? 1 : (1 / churn);
+
+    // Effective CPA including ad agency management fee
+    const effectiveCpa = d.cpa * (1 + agency);
+
+    // Monthly net contribution per acquired user (blended paid + free ad revenue)
+    const paidContributionPerUser = cvr * d.paidArpu * (1 - fee) * margin;
+    const freeAdContributionPerUser = (1 - cvr) * d.freeAdArpu;
+    const monthlyContributionPerUser = paidContributionPerUser + freeAdContributionPerUser;
+
+    // Net LTV per acquired user
+    const ltv = monthlyContributionPerUser * lifespanMonths;
+
+    // LTV / CAC ratio
+    const ltvCac = effectiveCpa > 0 ? (ltv / effectiveCpa) : Infinity;
+
+    // Payback months
+    const paybackMonths = effectiveCpa === 0
+      ? 0
+      : (monthlyContributionPerUser > 0 ? effectiveCpa / monthlyContributionPerUser : Infinity);
+
+    // Gross monthly revenue per acquired user (1 month cohort) & Break-even / Target ROAS
+    const cohortGrossRevenue = (cvr * d.paidArpu + (1 - cvr) * d.freeAdArpu) * lifespanMonths;
+    const netContributionRatio = cohortGrossRevenue > 0 ? (ltv / cohortGrossRevenue) : 0;
+    const breakEvenRoas = netContributionRatio > 0 ? (1 / netContributionRatio) * 100 : Infinity;
+    const targetRoas = (netContributionRatio - targetMargin) > 0
+      ? (1 / (netContributionRatio - targetMargin)) * 100
+      : Infinity;
+
+    // Steady-state monthly economics
+    const monthlyGrossContribution = d.monthlyNewUsers * ltv;
+    const monthlyAdSpend = d.monthlyNewUsers * effectiveCpa;
+    const monthlyOtherAvg = d.annualOtherCost / 12;
+    const monthlyOperatingProfit = monthlyGrossContribution - monthlyAdSpend - d.monthlyFixedCost - monthlyOtherAvg;
+    const annualOperatingProfit = monthlyOperatingProfit * 12;
+
+    // Operator labor cost & True Net Profit
+    const ownerLaborCost = d.ownerHours * d.ownerHourlyRate;
+    const trueMonthlyNetProfit = monthlyOperatingProfit - ownerLaborCost;
+    const effectiveHourlyWage = d.ownerHours > 0 ? (monthlyOperatingProfit / d.ownerHours) : 0;
+
+    // Ramp-up Year-1 cumulative profit (linear ramp from 20% to 100% over rampUpMonths)
+    let firstYearProfit = 0;
+    for (let m = 1; m <= 12; m++) {
+      const factor = d.rampUpMonths > 0 ? Math.min(1, m / d.rampUpMonths) : 1;
+      const revM = monthlyGrossContribution * factor;
+      const profitM = revM - monthlyAdSpend - d.monthlyFixedCost - monthlyOtherAvg;
+      firstYearProfit += profitM;
+    }
+
+    // Valuation
+    const basisProfit = valuationBasis === "surface" ? monthlyOperatingProfit : trueMonthlyNetProfit;
+    const valuationGross = Math.max(0, basisProfit * d.exitMultiple);
+    const afterBroker = valuationGross * (1 - d.brokerFee / 100);
+    const valuationNet = afterBroker * (1 - d.taxRate / 100);
+    const buyerPaybackMonths = basisProfit > 0 ? (valuationGross / basisProfit) : 0;
+    const buyerPaybackYears = buyerPaybackMonths / 12;
+
+    // Sensitivity: CPA -10% annual profit gain
+    const improvedAdSpend = d.monthlyNewUsers * (d.cpa * 0.9 * (1 + agency));
+    const sensCpaAnnualGain = (monthlyAdSpend - improvedAdSpend) * 12;
+
+    // Sensitivity: Churn -1% valuation gain (only if churn > 1%)
+    let sensChurnValGain = 0;
+    if (d.churnRate > 1) {
+      const betterChurn = (d.churnRate - 1) / 100;
+      const betterLifespan = 1 / betterChurn;
+      const betterLtv = monthlyContributionPerUser * betterLifespan;
+      const betterOpProfit = (d.monthlyNewUsers * betterLtv) - monthlyAdSpend - d.monthlyFixedCost - monthlyOtherAvg;
+      const betterBasis = valuationBasis === "surface" ? betterOpProfit : (betterOpProfit - ownerLaborCost);
+      sensChurnValGain = Math.max(0, (betterBasis * d.exitMultiple) - valuationGross);
+    }
+
+    return {
+      lifespanMonths,
+      effectiveCpa,
+      ltv,
+      ltvCac,
+      paybackMonths,
+      breakEvenRoas,
+      targetRoas,
+      monthlyOperatingProfit,
+      annualOperatingProfit,
+      trueMonthlyNetProfit,
+      effectiveHourlyWage,
+      firstYearProfit,
+      valuationGross,
+      valuationNet,
+      buyerPaybackMonths,
+      buyerPaybackYears,
+      sensCpaAnnualGain,
+      sensChurnValGain
+    };
+  }
+
+  function calculateAll() {
+    const d = getInputs();
+    const m = computeMetrics(d);
+    lastComputed = { inputs: d, metrics: m };
+    const cur = d.currencySymbol;
+
+    // LTV
+    document.getElementById("resLtv").textContent = formatMoney(m.ltv, cur);
+    document.getElementById("resLtvSub").textContent = d.churnRate === 0
+      ? t("fmt_one_time")
+      : `${t("fmt_avg_stay")}: ${m.lifespanMonths.toFixed(1)} ${t("fmt_months")}`;
+
+    // LTV / CAC Badge
+    const ltvCacEl = document.getElementById("resLtvCac");
+    const badgeEl = document.getElementById("resLtvCacBadge");
+    if (m.effectiveCpa === 0) {
+      ltvCacEl.textContent = "∞ (Organic)";
+      badgeEl.className = "badge-status status-green";
+      badgeEl.textContent = t("badge_organic");
+    } else {
+      ltvCacEl.textContent = m.ltvCac.toFixed(2) + "x";
+      if (m.ltvCac >= 3.0) {
+        badgeEl.className = "badge-status status-green";
+        badgeEl.textContent = t("badge_ltv_good");
+      } else if (m.ltvCac >= 1.0) {
+        badgeEl.className = "badge-status status-yellow";
+        badgeEl.textContent = t("badge_ltv_warn");
+      } else {
+        badgeEl.className = "badge-status status-red";
+        badgeEl.textContent = t("badge_ltv_bad");
+      }
+    }
+
+    // Payback
+    document.getElementById("resPayback").textContent = isFinite(m.paybackMonths)
+      ? `${m.paybackMonths.toFixed(1)} ${t("fmt_months")}`
+      : "∞";
+    document.getElementById("resEffCpa").textContent = `${t("fmt_eff_cpa")}: ${formatMoney(m.effectiveCpa, cur)}`;
+
+    // ROAS
+    document.getElementById("resBreakRoas").textContent = isFinite(m.breakEvenRoas)
+      ? `${Math.round(m.breakEvenRoas)}%`
+      : "∞";
+    document.getElementById("resTargetRoas").textContent = isFinite(m.targetRoas)
+      ? `${t("fmt_target_roas")}: ${Math.round(m.targetRoas)}%`
+      : `${t("fmt_target_roas")}: ∞`;
+
+    // Monthly & Annual Operating Profit
+    const opEl = document.getElementById("resMonthlyProfit");
+    opEl.textContent = formatMoney(m.monthlyOperatingProfit, cur);
+    opEl.classList.toggle("text-danger", m.monthlyOperatingProfit < 0);
+    document.getElementById("resAnnualProfit").textContent = `${t("fmt_annual")}: ${formatMoney(m.annualOperatingProfit, cur)}`;
+
+    // True Net Profit & Hourly
+    const trueEl = document.getElementById("resTrueProfit");
+    trueEl.textContent = formatMoney(m.trueMonthlyNetProfit, cur);
+    trueEl.classList.toggle("text-danger", m.trueMonthlyNetProfit < 0);
+    document.getElementById("resEffectiveHourly").textContent = `${t("fmt_eff_hourly")}: ${formatMoney(m.effectiveHourlyWage, cur)}/h`;
+
+    // Valuation
+    document.getElementById("resValuationGross").textContent = formatMoney(m.valuationGross, cur);
+    document.getElementById("resValuationNet").textContent = `${t("fmt_net_proceeds")}: ${formatMoney(m.valuationNet, cur)}`;
+
+    const paybackText = t("fmt_buyer_payback")
+      .replace("{y}", m.buyerPaybackYears.toFixed(1))
+      .replace("{m}", Math.round(m.buyerPaybackMonths));
+    document.getElementById("resBuyerPayback").textContent = paybackText;
+
+    const lowVal = formatMoney(m.valuationGross * 0.8, cur);
+    const highVal = formatMoney(m.valuationGross * 1.2, cur);
+    const rangeText = t("fmt_val_range")
+      .replace("{low}", lowVal)
+      .replace("{high}", highVal);
+    document.getElementById("resValuationRange").textContent = rangeText;
+
+    // Sensitivity
+    document.getElementById("resSensCpa").textContent = "+" + formatMoney(m.sensCpaAnnualGain, cur);
+    document.getElementById("resSensChurn").textContent = "+" + formatMoney(m.sensChurnValGain, cur);
+    const fyEl = document.getElementById("resFirstYearProfit");
+    fyEl.textContent = formatMoney(m.firstYearProfit, cur);
+    fyEl.classList.toggle("text-danger", m.firstYearProfit < 0);
+  }
+
+  function onInputChanged() {
+    syncPresetHighlights();
+    updateTierCalc();
+    calculateAll();
+    saveDraftToStorage();
+  }
+
+  function saveDraftToStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(getInputs()));
+    } catch (e) {}
+  }
+
+  function loadDraftFromStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      Object.keys(DEFAULTS).forEach(key => {
+        if (saved[key] !== undefined) {
+          const el = document.getElementById(key);
+          if (el) el.value = saved[key];
+        }
+      });
+    } catch (e) {}
+  }
+
+  function getSavedScenarios() {
+    try {
+      return JSON.parse(localStorage.getItem(SCENARIOS_KEY) || "[]");
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveScenario() {
+    const list = getSavedScenarios();
+    const d = lastComputed.inputs;
+    const m = lastComputed.metrics;
+    const name = `${t("fmt_scenario_default")} #${list.length + 1} (ARPU ${formatMoney(d.paidArpu, d.currencySymbol)} / CPA ${formatMoney(d.cpa, d.currencySymbol)})`;
+    list.push({
+      id: Date.now(),
+      name,
+      currency: d.currencySymbol,
+      monthlyProfit: m.monthlyOperatingProfit,
+      valuation: m.valuationGross,
+      ltvCac: isFinite(m.ltvCac) ? m.ltvCac.toFixed(2) + "x" : "∞"
+    });
+    localStorage.setItem(SCENARIOS_KEY, JSON.stringify(list));
+    renderScenarios();
+    showToast(t("toast_saved"));
+  }
+
+  function deleteScenario(id) {
+    const list = getSavedScenarios().filter(item => item.id !== id);
+    localStorage.setItem(SCENARIOS_KEY, JSON.stringify(list));
+    renderScenarios();
+  }
+
+  function renderScenarios() {
+    const list = getSavedScenarios();
+    const container = document.getElementById("scenarioList");
+    const emptyMsg = document.getElementById("emptyScenarioMsg");
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+      emptyMsg.style.display = "block";
+      return;
+    }
+    emptyMsg.style.display = "none";
+
+    const maxProfit = Math.max(1, ...list.map(s => Math.max(0, s.monthlyProfit)));
+    const maxVal = Math.max(1, ...list.map(s => Math.max(0, s.valuation)));
+
+    list.forEach(s => {
+      const profitPct = Math.max(0, Math.min(100, (Math.max(0, s.monthlyProfit) / maxProfit) * 100));
+      const valPct = Math.max(0, Math.min(100, (Math.max(0, s.valuation) / maxVal) * 100));
+
+      const div = document.createElement("div");
+      div.className = "scenario-item";
+      div.innerHTML = `
+        <div class="scenario-header">
+          <span class="scenario-name">${escapeHtml(s.name)} [LTV/CAC: ${escapeHtml(s.ltvCac)}]</span>
+          <button type="button" class="btn-reset" style="min-height:36px;padding:0 10px;" onclick="deleteScenario(${s.id})">✕</button>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label-row">
+            <span>${escapeHtml(t("kpi_monthly_op"))}</span>
+            <span>${escapeHtml(formatMoney(s.monthlyProfit, s.currency))}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill-profit" style="width:${profitPct}%"></div></div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label-row">
+            <span>${escapeHtml(t("val_title"))}</span>
+            <span>${escapeHtml(formatMoney(s.valuation, s.currency))}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill-val" style="width:${valPct}%"></div></div>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(t("toast_copied"))).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast(t("toast_copied"));
+  }
+
+  function copyReport() {
+    const d = lastComputed.inputs;
+    const m = lastComputed.metrics;
+    const cur = d.currencySymbol;
+    const lines = [
+      `【${t("app_title")}】`,
+      `- ${t("kpi_ltv")}: ${formatMoney(m.ltv, cur)}`,
+      `- ${t("kpi_ltv_cac")}: ${isFinite(m.ltvCac) ? m.ltvCac.toFixed(2) + "x" : "∞"}`,
+      `- ${t("kpi_payback")}: ${isFinite(m.paybackMonths) ? m.paybackMonths.toFixed(1) + " " + t("fmt_months") : "∞"}`,
+      `- ${t("kpi_roas")}: ${isFinite(m.breakEvenRoas) ? Math.round(m.breakEvenRoas) + "%" : "∞"}`,
+      `- ${t("kpi_monthly_op")}: ${formatMoney(m.monthlyOperatingProfit, cur)} (${t("fmt_annual")}: ${formatMoney(m.annualOperatingProfit, cur)})`,
+      `- ${t("kpi_true_net")}: ${formatMoney(m.trueMonthlyNetProfit, cur)} (${formatMoney(m.effectiveHourlyWage, cur)}/h)`,
+      `- ${t("val_title")}: ${formatMoney(m.valuationGross, cur)} (${t("fmt_net_proceeds")}: ${formatMoney(m.valuationNet, cur)})`,
+      location.href
+    ];
+    copyTextToClipboard(lines.join("\n"));
+  }
+
+  function copyComparisonList() {
+    const list = getSavedScenarios();
+    if (list.length === 0) return;
+    const lines = [`【${t("comp_title")}】`];
+    list.forEach((s, idx) => {
+      lines.push(`${idx + 1}. ${s.name} | ${t("kpi_monthly_op")}: ${formatMoney(s.monthlyProfit, s.currency)} | ${t("val_title")}: ${formatMoney(s.valuation, s.currency)} | LTV/CAC: ${s.ltvCac}`);
+    });
+    copyTextToClipboard(lines.join("\n"));
+  }
+
+  function printReport() {
+    window.print();
+  }
+
+  function shareApp() {
+    const shareData = {
+      title: t("app_title"),
+      text: t("share_text"),
+      url: location.href
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(() => {});
+    } else {
+      copyTextToClipboard(`${t("share_text")}\n${location.href}`);
+    }
+  }
+
+  // Mobile smooth scroll into view on focus to prevent keyboard overlap
+  document.addEventListener("focusin", (e) => {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) {
+      setTimeout(() => {
+        e.target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 250);
+    }
+  });
+
+  // Initialize on DOMContentLoaded
+  window.addEventListener("DOMContentLoaded", () => {
+    renderContactEmail();
+    loadDraftFromStorage();
+
+    const savedLang = localStorage.getItem(LANG_KEY) || "AUTO";
+    const langSelect = document.getElementById("langSelect");
+    langSelect.value = savedLang;
+    langSelect.addEventListener("change", (e) => {
+      localStorage.setItem(LANG_KEY, e.target.value);
+      updateLanguage(e.target.value);
+    });
+
+    updateLanguage(savedLang);
+    syncPresetHighlights();
+  });
+</script>
+</body>
+</html>
