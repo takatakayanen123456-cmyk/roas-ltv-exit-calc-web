@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>アプリ・Web・SNS事業「広告ROAS・LTV採算＆売却査定」即断シミュレータ Pro | App & SaaS Unit Economics & Exit Valuation Calculator Pro</title>
   <meta name="description" content="アプリ開発収益シミュレーション、広告ROAS損益分岐点計算、LTV CAC比率計算、サイト売買・SNSアカウント売却査定相場をオフラインで即座に試算できる無料Webツール。">
-  <!-- Google AdSense Verification & Auto Ads Script Slot (ca-pub-8713063737815422) -->
-  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script> -->
+  <!-- Google AdSense Verification & Auto Ads Script (ca-pub-8713063737815422) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -49,17 +49,14 @@
       padding-bottom: 40px;
     }
 
-    /* AdSense Slot (Hidden before approval / empty) */
+    /* AdSense Slot (display: block, no fixed height) */
     .ad-slot {
-      display: none;
+      display: block;
       width: 100%;
       max-width: 1120px;
       margin: 12px auto;
       text-align: center;
       overflow: hidden;
-    }
-    .ad-slot.active {
-      display: block;
     }
 
     /* Header */
@@ -874,8 +871,16 @@
 
 <div class="lock-banner" data-i18n="lock_banner">🔒 提案閲覧モード（編集ロック中）— 誤操作防止のため数値入力をロックしています</div>
 
-<!-- Top AdSense Slot (Hidden until active) -->
-<div class="ad-slot" id="adSlotTop"></div>
+<!-- Top AdSense Slot (display: block, no fixed height) -->
+<div class="ad-slot" id="adSlotTop">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8713063737815422"
+       data-ad-slot="6346072913"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
 
 <main>
   <!-- Industry Sample Presets -->
@@ -1268,8 +1273,16 @@
     <div class="scenario-list" id="scenarioList"></div>
   </section>
 
-  <!-- Mid AdSense Slot (Hidden until active) -->
-  <div class="ad-slot" id="adSlotMid"></div>
+  <!-- Mid AdSense Slot (display: block, no fixed height) -->
+  <div class="ad-slot" id="adSlotMid">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8713063737815422"
+         data-ad-slot="8178029333"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <!-- SEO Guide & FAQ Section (AdSense Content Quality & Keywords) -->
   <article class="guide-section">
@@ -1971,7 +1984,7 @@ es: {
       guide_h3_2: "2. Cómo se calcula la valoración de venta de webs, apps y cuentas",
       guide_p3: "En operaciones de micro-M&A, los activos digitales suelen valorarse entre 12x y 36x el beneficio neto mensual. Los compradores institucionales descuentan las horas del fundador para evaluar el beneficio neto real y el retorno de inversión.",
       faq_heading: "Preguntas Frecuentes (FAQ)",
-      faq_q1: "Q1. ¿Puedo calcular negocios sin gasto publicitario (tráfico orgánico SEO/SNS)?",
+      faq_q1: "Q1. ¿Puedo calcular negocios sin gasto publicitario (tráfego orgánico SEO/SNS)?",
       faq_a1: "Sí. Establece el CPA en 0 para modelar negocios orgánicos y calcular su beneficio y valoración de salida.",
       faq_q2: "Q2. ¿Se envían mis datos financieros a algún servidor externo?",
       faq_a2: "No. Todos los datos permanecen exclusivamente en el almacenamiento local (LocalStorage) de tu navegador.",
